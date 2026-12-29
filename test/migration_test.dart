@@ -276,7 +276,7 @@ void main() {
     expect(await db.select(db.psychAssessments).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
     expect(version.read<int>('user_version'), db.schemaVersion);
-    expect(db.schemaVersion, 19);
+    expect(db.schemaVersion, 20);
     await db.close();
   });
 
@@ -492,6 +492,49 @@ void main() {
         .write(const AppSettingsCompanion(widgetDiscreet: Value(false)));
     settings = await db.select(db.appSettings).getSingle();
     expect(settings.widgetDiscreet, isFalse);
+    final version = await db.customSelect('PRAGMA user_version').getSingle();
+    expect(version.read<int>('user_version'), db.schemaVersion);
+    await db.close();
+  });
+
+  test('migrates v19 → v20: profiles table, search mirror, change triggers', () async {
+    // Echtes v19-Schema (Stand des MCP-Fixtures vor v20).
+    final raw = sqlite3.openInMemory();
+    final sql = File('test/migrations/v19.sql').readAsStringSync();
+    for (final statement in sql.split('---')) {
+      final body = statement
+          .split('\n')
+          .where((l) => !l.startsWith('--'))
+          .join('\n')
+          .trim();
+      if (body.isNotEmpty) raw.execute(body);
+    }
+    raw
+      ..execute(
+        'INSERT INTO app_settings (id, onboarding_completed) VALUES (1, 1)',
+      )
+      ..execute(
+        "INSERT INTO notes (id, body, created_at, updated_at) "
+        "VALUES ('n1', 'Alt', 0, 0)",
+      )
+      ..execute(
+        "INSERT INTO records_fts VALUES ('note', 'n1', 'Notiz', 'Alt')",
+      )
+      ..execute('PRAGMA user_version = 19');
+    final db = AppDatabase(NativeDatabase.opened(raw));
+
+    expect(await db.select(db.profiles).get(), isEmpty);
+    expect((await db.select(db.notes).getSingle()).body, 'Alt');
+    final mirror = await db.customSelect('SELECT * FROM fts_src').get();
+    expect(mirror.single.read<String>('entity_id'), 'n1');
+    // Bestandsdaten sind (noch) nicht ausstehend; neue Änderungen schon.
+    expect(await db.customSelect('SELECT * FROM hub_outbox').get(), isEmpty);
+    await db.customStatement("UPDATE notes SET body = 'Neu' WHERE id = 'n1'");
+    final out = await db.customSelect('SELECT * FROM hub_outbox').get();
+    expect(
+      out.map((r) => '${r.read<String>('collection')}/${r.read<String>('key')}'),
+      ['notes/n1'],
+    );
     final version = await db.customSelect('PRAGMA user_version').getSingle();
     expect(version.read<int>('user_version'), db.schemaVersion);
     await db.close();

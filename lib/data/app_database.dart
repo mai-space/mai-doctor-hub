@@ -3,6 +3,7 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/l10n.dart';
 import 'connection/connection.dart';
+import 'hub_schema.dart';
 
 part 'app_database.g.dart';
 
@@ -579,6 +580,43 @@ class CalendarLinks extends Table {
   Set<Column<Object>> get primaryKey => {appointmentId};
 }
 
+/// v20: Person, für die die App eine Akte führt (wie die Profile im Mai Hub,
+/// Protokoll § 9). Nur die Hauptdatenbank führt die Liste; jede Akte liegt in
+/// einer eigenen verschlüsselten Datei (siehe `ProfileService`).
+@DataClassName('Profile')
+class Profiles extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  /// Kürzel für Chips und Widgets, z. B. „M“.
+  TextColumn get short => text().nullable()();
+
+  /// Farbe als `#RRGGBB`.
+  TextColumn get color => text().nullable()();
+
+  /// `adult`, `child` oder `pet` (Protokoll § 9).
+  TextColumn get kind => text().withDefault(const Constant('adult'))();
+  IntColumn get birthYear => integer().nullable()();
+
+  /// Konto im Mai Hub, wenn es das eigene Profil eines Kontos ist.
+  TextColumn get userId => text().nullable()();
+
+  /// JSON-Liste der Konten, die ein verwaltetes Profil bearbeiten dürfen.
+  TextColumn get managedBy => text().withDefault(const Constant('[]'))();
+
+  /// Das Profil dieses Geräts („Ich“) – seine Akte ist die Hauptdatenbank.
+  BoolColumn get isSelf => boolean().withDefault(const Constant(false))();
+
+  /// Space im Mai Hub, in dem die Akte dieses Profils liegt (nur lokal).
+  TextColumn get hubSpaceId => text().nullable()();
+  BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Doctors,
@@ -605,19 +643,25 @@ class CalendarLinks extends Table {
     MrsAssessments,
     Pregnancies,
     PsychAssessments,
+    Profiles,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? openAppDatabase());
 
+  /// v20: Akte eines weiteren Profils in eigener Datei.
+  AppDatabase.file(String fileName)
+    : super(openAppDatabase(fileName: fileName));
+
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => 20;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) async {
       await migrator.createAll();
+      await HubSchema.createTables(this);
       await customStatement('''
         CREATE VIRTUAL TABLE IF NOT EXISTS records_fts USING fts5(
           entity_type,
@@ -633,6 +677,8 @@ class AppDatabase extends _$AppDatabase {
     },
     // Schritte strikt aufsteigend: jeder Block bringt v(n-1) → v(n).
     onUpgrade: (migrator, from, to) async {
+      // v20: Sync-Tabellen vorab (ältere Schritte schreiben schon in fts_src).
+      await HubSchema.createTables(this);
       if (from < 2) {
         await migrator.addColumn(appSettings, appSettings.calendarSyncEnabled);
         await migrator.addColumn(appSettings, appSettings.calendarId);
@@ -799,6 +845,11 @@ class AppDatabase extends _$AppDatabase {
       if (from < 19) {
         await migrator.addColumn(appSettings, appSettings.widgetDiscreet);
       }
+      if (from < 20) {
+        // v20: Profile (Akte je Person) und Sync-Tabellen (siehe HubSchema).
+        await migrator.createTable(profiles);
+        await HubSchema.mirrorFts(this);
+      }
     },
     beforeOpen: (details) async {
       // Bestandsnutzer kennen die App schon → kein Onboarding nach Update;
@@ -810,6 +861,8 @@ class AppDatabase extends _$AppDatabase {
       }
       // Settings-Zeile garantieren (z. B. nach Restore eines Fremd-Backups).
       await customStatement('INSERT OR IGNORE INTO app_settings (id) VALUES (1)');
+      // v20: Sync-Tabellen und Änderungs-Trigger (idempotent).
+      await HubSchema.ensure(this);
     },
   );
 
@@ -931,6 +984,13 @@ class AppDatabase extends _$AppDatabase {
       'INSERT INTO records_fts(entity_type, entity_id, title, body) VALUES (?, ?, ?, ?)',
       [entityType, entityId, title, body],
     );
+    // v20: Spiegel für den Sync (virtuelle Tabellen haben keine Trigger).
+    await customStatement(
+      'INSERT INTO fts_src(entity_type, entity_id, title, body) VALUES (?, ?, ?, ?) '
+      'ON CONFLICT(entity_type, entity_id) DO UPDATE SET '
+      'title = excluded.title, body = excluded.body',
+      [entityType, entityId, title, body],
+    );
   }
 
   Future<List<QueryRow>> searchFts(
@@ -1003,9 +1063,13 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
-  Future<void> deleteFts(String entityType, String entityId) {
-    return customStatement(
+  Future<void> deleteFts(String entityType, String entityId) async {
+    await customStatement(
       'DELETE FROM records_fts WHERE entity_type = ? AND entity_id = ?',
+      [entityType, entityId],
+    );
+    await customStatement(
+      'DELETE FROM fts_src WHERE entity_type = ? AND entity_id = ?',
       [entityType, entityId],
     );
   }

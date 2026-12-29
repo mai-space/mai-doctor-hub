@@ -2022,6 +2022,381 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tippe auf „Erfassen“, um Termine, Symptome, Befunde und mehr festzuhalten — Termine erscheinen danach hier im Zeitstrahl.';
 
   @override
+  String get profilesSelfName => 'Ich';
+
+  @override
+  String get profilesTitle => 'Profile';
+
+  @override
+  String get profilesIntro =>
+      'Jedes Profil hat eine eigene, verschlüsselte Akte – zum Beispiel für Kinder. Mit Familienserver lassen sich Akten mit dem anderen Elternteil teilen.';
+
+  @override
+  String get profilesAdd => 'Profil hinzufügen';
+
+  @override
+  String get profilesEdit => 'Profil bearbeiten';
+
+  @override
+  String get profilesActive => 'aktiv';
+
+  @override
+  String profilesSharedWith(int count) {
+    return 'geteilt mit $count';
+  }
+
+  @override
+  String get profilesName => 'Name';
+
+  @override
+  String get profilesBirthYear => 'Geburtsjahr (optional)';
+
+  @override
+  String get profilesColor => 'Farbe';
+
+  @override
+  String get profilesKindSelf => 'Mein Profil';
+
+  @override
+  String get profilesKindAdult => 'Erwachsen';
+
+  @override
+  String get profilesKindChild => 'Kind';
+
+  @override
+  String get profilesKindPet => 'Haustier';
+
+  @override
+  String get profilesManage => 'Profile verwalten';
+
+  @override
+  String get profilesSwitchTitle => 'Für wen?';
+
+  @override
+  String get profilesSwitchSubtitle =>
+      'Termine, Medikamente und Befunde gelten für das gewählte Profil.';
+
+  @override
+  String get profilesSwitchTooltip => 'Profil wechseln';
+
+  @override
+  String get profilesShareTitle => 'Mit Familie teilen';
+
+  @override
+  String get profilesShareText =>
+      'Wer soll diese Akte mitführen dürfen? Die Daten bleiben Ende-zu-Ende verschlüsselt.';
+
+  @override
+  String get profilesShareNoFamily =>
+      'Lege im Familienserver eine Familie an oder tritt einer bei, um Akten zu teilen.';
+
+  @override
+  String profilesRemoveTitle(String name) {
+    return '„$name“ entfernen?';
+  }
+
+  @override
+  String get profilesRemoveText =>
+      'Die Akte dieses Profils wird von diesem Gerät gelöscht (Termine, Medikamente, Berichte). Geteilte Akten bleiben bei den anderen Eltern erhalten.';
+
+  @override
+  String get profilesRemoveAction => 'Entfernen';
+
+  @override
+  String get hubTitle => 'Familienserver';
+
+  @override
+  String get hubTileOff =>
+      'Optional: Akten verschlüsselt zwischen Geräten und mit der Familie abgleichen';
+
+  @override
+  String hubTileConnected(String handle) {
+    return 'Verbunden als $handle';
+  }
+
+  @override
+  String get hubIntroTitle => 'Mit dem eigenen Familienserver abgleichen';
+
+  @override
+  String get hubIntroText =>
+      'Der Mai Hub ist ein Server, den ihr selbst betreibt (z. B. per Docker zu Hause). Er gleicht eure Akten zwischen Geräten ab und teilt sie auf Wunsch mit der Familie.';
+
+  @override
+  String get hubIntroE2e =>
+      'Ende-zu-Ende verschlüsselt: Der Server sieht keine Gesundheitsdaten.';
+
+  @override
+  String get hubIntroOwnServer =>
+      'Kein Konto bei Dritten: Die App verbindet sich nur mit der Adresse, die du einträgst.';
+
+  @override
+  String get hubIntroLocalFirst =>
+      'Ohne Server funktioniert alles wie bisher – lokal auf dem Gerät.';
+
+  @override
+  String get hubConnect => 'Verbinden';
+
+  @override
+  String get hubServerHint =>
+      'Adresse des Familienservers oder einen Einladungslink (maihub:1/…) einfügen.';
+
+  @override
+  String get hubServerLabel => 'Server-Adresse';
+
+  @override
+  String get hubCheck => 'Prüfen';
+
+  @override
+  String get hubServerOk => 'Server gefunden';
+
+  @override
+  String get hubModeRegister => 'Neues Konto';
+
+  @override
+  String get hubModePair => 'Koppeln';
+
+  @override
+  String get hubModeRecover => 'Wiederherstellen';
+
+  @override
+  String get hubRegisterText =>
+      'Erstes Gerät: Lege ein Konto an. Für einen bestehenden Server brauchst du eine Einladung eines Familienmitglieds.';
+
+  @override
+  String get hubHandle => 'Name im Server (z. B. joel)';
+
+  @override
+  String get hubSetupCode => 'Einrichtungscode';
+
+  @override
+  String get hubSetupCodeHelp =>
+      'Steht beim ersten Start im Protokoll des Servers.';
+
+  @override
+  String get hubInvite => 'Einladung';
+
+  @override
+  String get hubInviteHelp =>
+      'Einladungslink oder -code eines Familienmitglieds';
+
+  @override
+  String get hubPairText =>
+      'Du nutzt den Familienserver schon in einer anderen Mai-App oder auf einem anderen Gerät? Dort unter „Weitere App oder Gerät koppeln“ einen Link erzeugen und hier einfügen.';
+
+  @override
+  String get hubPairLink => 'Kopplungslink (maihub:1/link…)';
+
+  @override
+  String get hubRecoverText =>
+      'Alle Geräte verloren? Mit dem Wiederherstellungsschlüssel kommst du wieder an dein Konto.';
+
+  @override
+  String get hubRecoveryKey => 'Wiederherstellungsschlüssel';
+
+  @override
+  String hubConnectedAs(String handle) {
+    return 'Verbunden als $handle';
+  }
+
+  @override
+  String get hubSyncing => 'Gleicht ab…';
+
+  @override
+  String hubLastSync(String when) {
+    return 'Zuletzt abgeglichen: $when';
+  }
+
+  @override
+  String get hubSyncNow => 'Jetzt abgleichen';
+
+  @override
+  String get hubFamilyTitle => 'Familie';
+
+  @override
+  String get hubFamilyNone =>
+      'Noch keine Familie. Lege eine an und lade Familienmitglieder ein, um Akten (z. B. eines Kindes) gemeinsam zu führen.';
+
+  @override
+  String get hubFamilyCreate => 'Familie anlegen';
+
+  @override
+  String get hubFamilyName => 'Name der Familie';
+
+  @override
+  String get hubRoleAdmin => 'Verwaltung';
+
+  @override
+  String get hubRoleMember => 'Mitglied';
+
+  @override
+  String get hubInviteCreate => 'Familienmitglied einladen';
+
+  @override
+  String get hubInviteTitle => 'Einladung';
+
+  @override
+  String get hubInviteShowText =>
+      'QR-Code in der Mai-App des Familienmitglieds scannen oder den Link senden. Gilt 72 Stunden, einmal.';
+
+  @override
+  String get hubAiTitle => 'KI';
+
+  @override
+  String get hubAiText =>
+      'Der Assistent kann Gemma auf diesem Gerät nutzen oder die KI eures Familienservers.';
+
+  @override
+  String get hubAiDevice => 'Auf diesem Gerät';
+
+  @override
+  String get hubAiDeviceText =>
+      'Nichts verlässt das Gerät (Modell-Download nötig).';
+
+  @override
+  String get hubAiServer => 'Familienserver';
+
+  @override
+  String get hubAiServerText =>
+      'Frage und Akte-Auszug gehen an euren Server und werden dort nicht gespeichert.';
+
+  @override
+  String get hubAiServerOff => 'Auf eurem Server ist keine KI eingerichtet.';
+
+  @override
+  String get hubAiNotAllowed =>
+      'Für diese App in der Familie nicht freigegeben.';
+
+  @override
+  String get hubAiNotConnected => 'Kein Familienserver verbunden.';
+
+  @override
+  String get hubAiModelName => 'KI des Familienservers';
+
+  @override
+  String get hubAiAllowFamily => 'KI für „Ärzte“ in der Familie freigeben';
+
+  @override
+  String get hubAiConsentTitle => 'KI des Familienservers nutzen?';
+
+  @override
+  String get hubAiConsentText =>
+      'Deine Frage und der dazu passende Auszug aus der Akte gehen im Klartext an euren Familienserver. Der Server speichert und protokolliert keine Inhalte. Für mehr Privatsphäre nutze die KI auf dem Gerät.';
+
+  @override
+  String get hubAiConsentAccept => 'Verstanden, nutzen';
+
+  @override
+  String get hubDevicesTitle => 'Geräte und Konto';
+
+  @override
+  String get hubPairOther => 'Weitere App oder Gerät koppeln';
+
+  @override
+  String get hubPairOtherText =>
+      'Andere Mai-Apps (Budget, Fitness …) oder ein zweites Handy mit diesem Konto verbinden.';
+
+  @override
+  String get hubPairShowText =>
+      'In der anderen App „Koppeln“ wählen und diesen Link einfügen oder den QR-Code scannen. Wer den Link hat, bekommt Zugriff auf dein Konto – nur selbst verwenden. Gilt 10 Minuten.';
+
+  @override
+  String get hubRecoveryCreate => 'Wiederherstellungsschlüssel';
+
+  @override
+  String get hubRecoveryCreateText =>
+      'Ohne ihn sind bei Verlust aller Geräte die Daten weg.';
+
+  @override
+  String get hubRecoveryShowText =>
+      'Schreibe diesen Schlüssel auf oder drucke ihn aus und bewahre ihn sicher auf. Er wird nicht noch einmal angezeigt; ein neuer ersetzt den alten.';
+
+  @override
+  String get hubRecoveryWritten => 'Aufgeschrieben';
+
+  @override
+  String get hubFingerprint => 'Sicherheitscode';
+
+  @override
+  String get hubCopy => 'Kopieren';
+
+  @override
+  String get hubShare => 'Teilen';
+
+  @override
+  String get hubDisconnect => 'Trennen';
+
+  @override
+  String get hubDisconnectTitle => 'Vom Familienserver trennen?';
+
+  @override
+  String get hubDisconnectText =>
+      'Die Daten bleiben auf diesem Gerät. Es wird nicht mehr abgeglichen; zum erneuten Verbinden brauchst du einen Kopplungslink oder den Wiederherstellungsschlüssel.';
+
+  @override
+  String hubErrorUnreachable(String error) {
+    return 'Server nicht erreichbar: $error';
+  }
+
+  @override
+  String get hubErrorIncompatible =>
+      'Das ist kein kompatibler Mai Hub (Protokoll 1).';
+
+  @override
+  String get hubErrorAddress => 'Ungültige Adresse.';
+
+  @override
+  String get hubErrorHttps =>
+      'Nur HTTPS-Adressen (Ausnahme: localhost zum Testen).';
+
+  @override
+  String hubErrorServer(String error) {
+    return 'Fehler vom Server: $error';
+  }
+
+  @override
+  String get hubErrorFingerprint =>
+      'Der Sicherheitscode der Einladung passt zu keinem Familienmitglied. Bitte eine neue Einladung anfordern.';
+
+  @override
+  String get hubErrorLink => 'Kein gültiger Kopplungslink.';
+
+  @override
+  String hubErrorRecovery(String error) {
+    return 'Wiederherstellung fehlgeschlagen: $error';
+  }
+
+  @override
+  String hubErrorIdentityChanged(String who) {
+    return 'Achtung: Der Sicherheitscode von $who hat sich geändert. Abgleich mit diesem Konto angehalten – bitte persönlich nachfragen.';
+  }
+
+  @override
+  String hubErrorSync(String error) {
+    return 'Abgleich fehlgeschlagen: $error';
+  }
+
+  @override
+  String get hubErrorHandle => 'Bitte einen Namen eingeben.';
+
+  @override
+  String get settingsHubSyncTitle => 'Lokal zuerst, verschlüsselt abgeglichen';
+
+  @override
+  String get settingsHubSyncSubtitle =>
+      'Daten liegen auf dem Gerät und Ende-zu-Ende verschlüsselt auf eurem Familienserver.';
+
+  @override
+  String get settingsProfilesTitle => 'Profile';
+
+  @override
+  String get settingsProfilesSubtitle =>
+      'Akten für weitere Personen, z. B. Kinder';
+
+  @override
+  String get hubWaitingForKeys =>
+      'Warte auf Freigabe durch ein Familienmitglied – das geschieht automatisch, sobald dessen App das nächste Mal abgleicht.';
+
+  @override
   String get measureIntensity => 'Stärke 0–10';
 
   @override

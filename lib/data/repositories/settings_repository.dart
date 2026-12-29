@@ -9,6 +9,8 @@ class SettingsRepository {
 
   final AppDatabase _db;
 
+  AppDatabase get database => _db;
+
   Stream<AppSetting> watch() {
     return (_db.select(_db.appSettings)..where((t) => t.id.equals(1)))
         .watchSingle();

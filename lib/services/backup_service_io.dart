@@ -10,6 +10,7 @@ import 'package:sqlite3/sqlite3.dart' as sqlite;
 import 'package:mai_backup_format/mai_backup_format.dart';
 
 import '../data/app_database.dart';
+import '../data/hub_schema.dart';
 import '../data/repositories/records_repository.dart'
     show ownedReportFile, reportsDirectory;
 import '../l10n/l10n.dart';
@@ -70,6 +71,12 @@ class BackupService {
       await _db.customStatement('ATTACH DATABASE ? AS snap', [snapshot]);
       try {
         await _db.customStatement("PRAGMA snap.rekey = ''");
+        // v20: Hub-Konto (private Schlüssel), Sync-Stand und Profilliste
+        // gehören zum Gerät, nicht in die Sicherung einer Akte.
+        for (final table in [...HubSchema.deviceTables, 'profiles']) {
+          await _db.customStatement('DELETE FROM snap."$table"');
+        }
+        await _db.customStatement('VACUUM snap');
       } finally {
         await _db.customStatement('DETACH DATABASE snap');
       }
@@ -250,7 +257,10 @@ class BackupService {
     Map<String, String> newPaths,
     Map<String, String> newMedia,
   ) async {
-    final tables = _db.allTables.toList();
+    // v20: Die Profilliste gehört zum Gerät (Sicherungen sind je Akte).
+    final tables = _db.allTables
+        .where((t) => t.actualTableName != 'profiles')
+        .toList();
     // KEY '': Sicherungs-DB ist unverschlüsselt (sonst gälte der Geräteschlüssel).
     await _db.customStatement("ATTACH DATABASE ? AS bk KEY ''", [
       restorePath,
@@ -272,6 +282,9 @@ class BackupService {
           'INSERT INTO records_fts(entity_type, entity_id, title, body) '
           'SELECT entity_type, entity_id, title, body FROM bk.records_fts',
         );
+        // v20: Sync-Spiegel des Suchindex neu aufbauen.
+        await _db.customStatement('DELETE FROM fts_src');
+        await HubSchema.mirrorFts(_db);
 
         // Gerätespezifisches zurücksetzen.
         await _db.delete(_db.calendarLinks).go();

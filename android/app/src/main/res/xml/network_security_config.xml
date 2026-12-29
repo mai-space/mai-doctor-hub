@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur verschlüsselte Verbindungen: Modell-Download (Hugging Face) und der
+     vom Nutzer eingetragene Familienserver (Mai Hub), beide per HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

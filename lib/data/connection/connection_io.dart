@@ -12,19 +12,24 @@ import 'connection.dart';
 import 'database_key.dart';
 
 /// Öffnet die verschlüsselte App-Datenbank (SQLite3 Multiple Ciphers).
+///
+/// v20: [fileName] wählt die Akte eines Profils (ohne Angabe die
+/// Hauptdatenbank `mai_doctor_hub.sqlite`, siehe `ProfileService`).
 DatabaseConnection openAppDatabase({
   DatabaseKeyStore keys = const PlatformDatabaseKeyStore(),
+  String? fileName,
 }) {
   return DatabaseConnection.delayed(
     Future(() async {
       final path = p.join(
         (await getApplicationDocumentsDirectory()).path,
-        'mai_doctor_hub.sqlite',
+        fileName ?? 'mai_doctor_hub.sqlite',
       );
       final (key, status) = await prepareDatabase(path, keys);
-      databaseOpenStatus.value = status;
+      // Status (beiseitegelegte Datei) nur für die Hauptdatenbank melden.
+      if (fileName == null) databaseOpenStatus.value = status;
       return driftDatabase(
-        name: 'mai_doctor_hub',
+        name: p.basenameWithoutExtension(path),
         native: DriftNativeOptions(
           databasePath: () async => path,
           setup: key == null ? null : (db) => applyKey(db, key),

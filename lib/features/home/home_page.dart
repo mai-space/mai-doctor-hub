@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/icon_mappings.dart';
 import '../../widgets/app_logo.dart';
+import '../profiles/profile_switcher.dart';
 import '../../widgets/empty_state.dart';
 import '../cycle/cycle_home_card.dart';
 import 'add_appointment_sheet.dart';
@@ -115,7 +116,13 @@ class _HomePageState extends State<HomePage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Kompakter Kopf: Platz für „Heute“.
-                          const AppWordmark(),
+                          // v20: rechts das aktive Profil („Für wen?“).
+                          const Row(
+                            children: [
+                              Expanded(child: AppWordmark()),
+                              ProfileButton(),
+                            ],
+                          ),
                           const SizedBox(height: 12),
                           TodayCard(
                             nextAppointment: upcoming.firstOrNull,

@@ -763,6 +763,183 @@
   "homeTodayVaccinationsTitle": "Vaccination due",
   "homeTodayAllDone": "All done for today ✓",
   "homeEmptyMessageCapture": "Tap “Add” to record appointments, symptoms, reports and more — appointments will then show up here in the timeline.",
+  "profilesSelfName": "Me",
+  "profilesTitle": "Profiles",
+  "profilesIntro": "Each profile has its own encrypted record, for example for children. With a family server you can share a record with the other parent.",
+  "profilesAdd": "Add profile",
+  "profilesEdit": "Edit profile",
+  "profilesActive": "active",
+  "profilesSharedWith": "shared with {count}",
+  "@profilesSharedWith": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilesName": "Name",
+  "profilesBirthYear": "Year of birth (optional)",
+  "profilesColor": "Colour",
+  "profilesKindSelf": "My profile",
+  "profilesKindAdult": "Adult",
+  "profilesKindChild": "Child",
+  "profilesKindPet": "Pet",
+  "profilesManage": "Manage profiles",
+  "profilesSwitchTitle": "For whom?",
+  "profilesSwitchSubtitle": "Appointments, medications and reports belong to the selected profile.",
+  "profilesSwitchTooltip": "Switch profile",
+  "profilesShareTitle": "Share with family",
+  "profilesShareText": "Who may keep this record too? The data stays end-to-end encrypted.",
+  "profilesShareNoFamily": "Create or join a family on the family server to share records.",
+  "profilesRemoveTitle": "Remove “{name}”?",
+  "@profilesRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilesRemoveText": "This profile's record is deleted from this device (appointments, medications, reports). Shared records stay with the other parents.",
+  "profilesRemoveAction": "Remove",
+  "hubTitle": "Family server",
+  "hubTileOff": "Optional: sync records encrypted across devices and with your family",
+  "hubTileConnected": "Connected as {handle}",
+  "@hubTileConnected": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubIntroTitle": "Sync with your own family server",
+  "hubIntroText": "Mai Hub is a server you run yourselves (e.g. with Docker at home). It syncs your records between devices and, if you like, shares them with your family.",
+  "hubIntroE2e": "End-to-end encrypted: the server never sees health data.",
+  "hubIntroOwnServer": "No third-party account: the app only connects to the address you enter.",
+  "hubIntroLocalFirst": "Without a server everything works as before, locally on the device.",
+  "hubConnect": "Connect",
+  "hubServerHint": "Enter the family server address or paste an invite link (maihub:1/…).",
+  "hubServerLabel": "Server address",
+  "hubCheck": "Check",
+  "hubServerOk": "Server found",
+  "hubModeRegister": "New account",
+  "hubModePair": "Pair",
+  "hubModeRecover": "Recover",
+  "hubRegisterText": "First device: create an account. On an existing server you need an invite from a family member.",
+  "hubHandle": "Name on the server (e.g. alex)",
+  "hubSetupCode": "Setup code",
+  "hubSetupCodeHelp": "Shown in the server log on first start.",
+  "hubInvite": "Invite",
+  "hubInviteHelp": "Invite link or code from a family member",
+  "hubPairText": "Already using the family server in another Mai app or on another device? Create a link there under “Pair another app or device” and paste it here.",
+  "hubPairLink": "Pairing link (maihub:1/link…)",
+  "hubRecoverText": "Lost all devices? Your recovery key gets you back into your account.",
+  "hubRecoveryKey": "Recovery key",
+  "hubConnectedAs": "Connected as {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncing": "Syncing…",
+  "hubLastSync": "Last synced: {when}",
+  "@hubLastSync": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncNow": "Sync now",
+  "hubFamilyTitle": "Family",
+  "hubFamilyNone": "No family yet. Create one and invite family members to keep records (e.g. a child's) together.",
+  "hubFamilyCreate": "Create family",
+  "hubFamilyName": "Family name",
+  "hubRoleAdmin": "Admin",
+  "hubRoleMember": "Member",
+  "hubInviteCreate": "Invite family member",
+  "hubInviteTitle": "Invite",
+  "hubInviteShowText": "Scan the QR code in your family member's Mai app or send the link. Valid once for 72 hours.",
+  "hubAiTitle": "AI",
+  "hubAiText": "The assistant can use Gemma on this device or your family server's AI.",
+  "hubAiDevice": "On this device",
+  "hubAiDeviceText": "Nothing leaves the device (model download needed).",
+  "hubAiServer": "Family server",
+  "hubAiServerText": "Question and record excerpt go to your server and are not stored there.",
+  "hubAiServerOff": "No AI is set up on your server.",
+  "hubAiNotAllowed": "Not enabled for this app in your family.",
+  "hubAiNotConnected": "No family server connected.",
+  "hubAiModelName": "Family server AI",
+  "hubAiAllowFamily": "Allow AI for this app in the family",
+  "hubAiConsentTitle": "Use the family server's AI?",
+  "hubAiConsentText": "Your question and the matching excerpt of your record go to your family server in plain text. The server stores and logs no content. For more privacy use the on-device AI.",
+  "hubAiConsentAccept": "Understood, use it",
+  "hubDevicesTitle": "Devices and account",
+  "hubPairOther": "Pair another app or device",
+  "hubPairOtherText": "Connect other Mai apps (budget, fitness …) or a second phone to this account.",
+  "hubPairShowText": "Choose “Pair” in the other app and paste this link or scan the QR code. Anyone with the link gets access to your account, so only use it yourself. Valid for 10 minutes.",
+  "hubRecoveryCreate": "Recovery key",
+  "hubRecoveryCreateText": "Without it your data is gone if you lose all devices.",
+  "hubRecoveryShowText": "Write this key down or print it and keep it safe. It is not shown again; a new key replaces the old one.",
+  "hubRecoveryWritten": "Written down",
+  "hubFingerprint": "Safety code",
+  "hubCopy": "Copy",
+  "hubShare": "Share",
+  "hubDisconnect": "Disconnect",
+  "hubDisconnectTitle": "Disconnect from the family server?",
+  "hubDisconnectText": "The data stays on this device. Syncing stops; to reconnect you need a pairing link or the recovery key.",
+  "hubErrorUnreachable": "Server not reachable: {error}",
+  "@hubErrorUnreachable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorIncompatible": "This is not a compatible Mai Hub (protocol 1).",
+  "hubErrorAddress": "Invalid address.",
+  "hubErrorHttps": "HTTPS addresses only (except localhost for testing).",
+  "hubErrorServer": "Server error: {error}",
+  "@hubErrorServer": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorFingerprint": "The invite's safety code matches no family member. Please ask for a new invite.",
+  "hubErrorLink": "Not a valid pairing link.",
+  "hubErrorRecovery": "Recovery failed: {error}",
+  "@hubErrorRecovery": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorIdentityChanged": "Warning: the safety code of {who} has changed. Syncing with this account is paused; please check in person.",
+  "@hubErrorIdentityChanged": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorSync": "Sync failed: {error}",
+  "@hubErrorSync": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorHandle": "Please enter a name.",
+  "settingsHubSyncTitle": "Local first, synced encrypted",
+  "settingsHubSyncSubtitle": "Data lives on the device and end-to-end encrypted on your family server.",
+  "settingsProfilesTitle": "Profiles",
+  "settingsProfilesSubtitle": "Records for more people, e.g. children",
+  "hubWaitingForKeys": "Waiting for a family member to grant access. This happens automatically the next time their app syncs.",
   "measureIntensity": "Intensity 0–10",
   "measureTemperature": "Temperature",
   "measureCount": "Count",

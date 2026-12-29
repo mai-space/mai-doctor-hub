@@ -29,6 +29,26 @@ Verlust weiterverwenden können.
   `notification_topics`) tolerant lesen; unbekannte Werte ignorieren.
 - **Modelle** — gepinnte Hugging-Face-Revisionen/SHA-256 nur gemeinsam ändern.
 
+## Profile und Familien-Sync (v20)
+
+- **Profile:** jede Akte eine eigene Datenbank (`ProfileService`): „Ich“ =
+  `mai_doctor_hub.sqlite`, weitere `profile_<id>.sqlite`. Die Profilliste
+  (`profiles`) gilt nur in der Hauptdatenbank; Dateinamen nie ändern.
+- **Sync (Mai Hub, `lib/services/hub/`, `lib/data/hub_schema.dart`):**
+  Trigger schreiben jede Änderung geteilter Tabellen in `hub_outbox`
+  (Sammlung = Tabellenname, nie umbenennen). Neue Tabelle mit Akte-Daten →
+  in `HubSchema.syncedTables` aufnehmen (sonst bleibt sie lokal). Rein
+  lokal bleiben `app_settings`, `calendar_links`, `record_vectors`,
+  `device_meta`, `hub_*`. Inhalt `d` = Zeile als JSON; unbekannte Spalten
+  werden beim Übernehmen ignoriert, `local_path` geht nie hinaus (Dateien
+  als verschlüsselte Blobs). Suchindex-Änderungen nur über
+  `upsertFts`/`deleteFts` (Spiegel `fts_src`).
+- **Sicherungen** enthalten nie `device_meta`/`hub_*`/`profiles`.
+- **KI über den Server** nur nach Zustimmung (`AiSource.hub`), Standard
+  bleibt Gemma auf dem Gerät. Netz nur HTTPS zur eingetragenen Adresse.
+- Ende-zu-Ende-Test gegen echten Hub: `HUB_E2E_URL=… HUB_E2E_SETUP=…
+  flutter test test/hub_e2e_test.dart` (CI-Job `hub-e2e`).
+
 ## Arbeitsweise
 
 - Strings: `lib/l10n/parts/<bereich>.<de|en>.json` (neue Schlüssel anhängen,

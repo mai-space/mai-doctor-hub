@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show DriftWrappedException;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -21,6 +23,12 @@ import 'features/onboarding/onboarding_page.dart';
 import 'features/psych/psych_page.dart';
 import 'features/records/detail_pages.dart';
 import 'services/app_lock.dart';
+import 'services/assistant/assistant_engine.dart';
+import 'services/assistant/hub_assistant_engine.dart';
+import 'services/hub/hub_service.dart';
+import 'services/notifications/plan_sync.dart';
+import 'services/profiles/app_session.dart';
+import 'services/profiles/profile_service.dart';
 import 'services/calendar/calendar_gateway.dart';
 import 'services/calendar/calendar_sync_service.dart';
 import 'services/device_platform.dart';
@@ -68,20 +76,6 @@ Future<void> _start() async {
     runApp(_KeyUnavailableApp(onRetry: _start));
     return;
   }
-  // iOS: neuer Container-Pfad nach Update/Wiederherstellung → gespeicherte
-  // Dateipfade umbiegen, bevor jemand sie liest.
-  if (DevicePlatform.isIOS) {
-    try {
-      final docs = await getApplicationDocumentsDirectory();
-      final moved = await relocateContainerPaths(
-        database,
-        documentsDir: docs.path,
-      );
-      if (moved > 0) debugPrint('$moved Dateipfade umgestellt');
-    } catch (e) {
-      debugPrint('Dateipfade: $e');
-    }
-  }
   // Berichte/Medien verschlüsselt; Altdateien im Hintergrund nachziehen.
   FileVault.current = await FileVault.open();
   Future.wait([reportsDirectory(), mediaDirectory()])
@@ -102,37 +96,26 @@ Future<void> _start() async {
   notifications.onNotificationTap = _openFromNotification;
   // Keine Berechtigungsabfrage beim Start — das passiert im Onboarding.
 
-  // Erinnerungen sind eigene Einträge; Änderungen planen automatisch neu.
-  final reminders = ReminderService(database, notifications)..start();
-  final appointmentReminders = AppointmentReminderService(
-    database,
-    notifications,
-  )..start();
-  final medicationReminders = MedicationReminderService(database, notifications)
-    ..start();
-  final vaccinationReminders = VaccinationReminderService(
-    database,
-    notifications,
-  )..start();
-  final cycleReminders = CycleReminderService(database, notifications)
-    ..start();
-  final psychReminders = PsychReminderService(database, notifications)
-    ..start();
-
-  // Ein Android-Kanal je Thema in der gewählten Wichtigkeit.
-  final topicSettings = SettingsRepository(
-    database,
-  ).watch().map((s) => s.notificationTopics).distinct();
-  // v15: Einheiten auch außerhalb von Widgets (PDF, Assistent) aktuell.
-  SettingsRepository(database).watch().listen(
-    (s) => AppUnits.update(UnitPreferences.fromSettings(s)),
-    onError: (Object e) => debugPrint('Einheiten: $e'),
+  // v20: Profile — jede Akte eine eigene Datenbank; „Ich“ ist die
+  // Hauptdatenbank. Die Dienste unten hängen an der aktiven Akte.
+  final profiles = ProfileService(database);
+  await profiles.ensureSelf();
+  final session = AppSession(
+    profiles,
+    startRuntime: (db) => _startRuntime(db, notifications),
   );
-  topicSettings.listen((raw) {
-    notifications
-        .applyChannels(NotificationPreferences.parse(raw))
-        .catchError((Object e) => debugPrint('Kanäle: $e'));
-  }, onError: (Object e) => debugPrint('Kanäle: $e'));
+  await session.open();
+
+  // v20: optionaler Familien-Sync (ohne eingetragenen Server kein Netz).
+  final hub = HubService.instance = HubService(session);
+  await hub.load();
+  session.beforeSwitch = hub.idle;
+  AssistantEngine.current = RoutedAssistantEngine(
+    GemmaAssistantEngine(),
+    HubAssistantEngine(() => hub),
+    () => hub.aiSource == AiSource.hub,
+  );
+  hub.start();
 
   var lockEnabled = false;
   try {
@@ -149,52 +132,27 @@ Future<void> _start() async {
   )..attach();
   if (lockEnabled) await SecureWindow.setSecure(true);
 
-  // Einseitiger Kalender-Export: gleicht bei Änderungen automatisch ab.
-  final calendar = AndroidCalendarGateway();
-  final calendarSync = calendar.isSupported
-      ? (CalendarAutoSync(database, CalendarSyncService(database, calendar))
-          ..start())
-      : null;
-
   // Zurück im Vordergrund: Zeitzone geändert? → Erinnerungen neu planen,
   // Kalender abgleichen (Events tragen die Gerätezone).
   TimeChangeObserver(() async {
-    if (await notifications.refreshTimeZone()) await reminders.sync();
-    // Vergangene Vorlaufzeiten fallen weg, neue Tage kommen dazu.
-    await appointmentReminders.sync();
-    await medicationReminders.sync();
-    await vaccinationReminders.sync();
-    await cycleReminders.sync();
-    await psychReminders.sync();
-    calendarSync?.trigger();
+    await notifications.refreshTimeZone();
+    await session.refresh();
   }).attach();
 
   // Sprache im System gewechselt: Texte in Benachrichtigungen und
   // Kalendereinträgen neu erzeugen.
-  AppLocale.changes.addListener(() async {
-    final settings = await SettingsRepository(database).get();
-    await notifications.applyChannels(
-      NotificationPreferences.parse(settings.notificationTopics),
-    );
-    await reminders.sync();
-    await appointmentReminders.sync();
-    await medicationReminders.sync();
-    await vaccinationReminders.sync();
-    await cycleReminders.sync();
-    await psychReminders.sync();
-    calendarSync?.trigger();
-  });
+  AppLocale.changes.addListener(() => session.refresh());
 
-  // Startbildschirm-Widgets (Android) und Uhr-Apps (Wear OS, Apple Watch):
-  // Snapshot aktuell halten, Eingaben vom Widget bzw. von der Uhr übernehmen,
-  // Tipps aufs Widget öffnen das passende Ziel.
-  final homeWidgets = HomeWidgetSync.isSupported
-      ? (HomeWidgetSync(database)
-          ..onOpen = _openFromWidget
-          ..start())
-      : null;
-
-  runApp(MaiDoctorHubApp(database: database, appLock: appLock));
+  runApp(
+    ListenableBuilder(
+      listenable: session,
+      builder: (context, _) => MaiDoctorHubApp(
+        database: session.database,
+        appLock: appLock,
+        session: session,
+      ),
+    ),
+  );
 
   // Klartext-Reste früherer Scans, Auswahlen und Freigaben entfernen.
   TempFiles.purge().ignore();
@@ -209,12 +167,112 @@ Future<void> _start() async {
       (_) => _openFromNotification(launch),
     );
   }
-  final widgetLaunch = await homeWidgets?.launchLink();
+  final widgetLaunch = await _homeWidgets?.launchLink();
   if (widgetLaunch != null) {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _openFromWidget(widgetLaunch),
     );
   }
+}
+
+HomeWidgetSync? _homeWidgets;
+
+/// Dienste der aktiven Akte: Erinnerungen, Kanäle, Einheiten, Kalender,
+/// Startbildschirm-Widgets. Beim Profilwechsel gestoppt und neu gestartet.
+Future<ProfileRuntime> _startRuntime(
+  AppDatabase database,
+  NotificationService notifications,
+) async {
+  // iOS: neuer Container-Pfad nach Update/Wiederherstellung → gespeicherte
+  // Dateipfade umbiegen, bevor jemand sie liest.
+  if (DevicePlatform.isIOS) {
+    try {
+      final docs = await getApplicationDocumentsDirectory();
+      final moved = await relocateContainerPaths(
+        database,
+        documentsDir: docs.path,
+      );
+      if (moved > 0) debugPrint('$moved Dateipfade umgestellt');
+    } catch (e) {
+      debugPrint('Dateipfade: $e');
+    }
+  }
+
+  // Erinnerungen sind eigene Einträge; Änderungen planen automatisch neu.
+  final plans = <PlanSync>[
+    ReminderService(database, notifications),
+    AppointmentReminderService(database, notifications),
+    MedicationReminderService(database, notifications),
+    VaccinationReminderService(database, notifications),
+    CycleReminderService(database, notifications),
+    PsychReminderService(database, notifications),
+  ];
+  for (final plan in plans) {
+    plan.start();
+  }
+  // Neues Profil: Erinnerungen der vorigen Akte sofort ersetzen.
+  for (final plan in plans) {
+    plan.sync().catchError((Object e) => debugPrint('Planung: $e'));
+  }
+
+  final subscriptions = <StreamSubscription<Object?>>[];
+  // Ein Android-Kanal je Thema in der gewählten Wichtigkeit.
+  final topicSettings = SettingsRepository(
+    database,
+  ).watch().map((s) => s.notificationTopics).distinct();
+  // v15: Einheiten auch außerhalb von Widgets (PDF, Assistent) aktuell.
+  subscriptions.add(
+    SettingsRepository(database).watch().listen(
+      (s) => AppUnits.update(UnitPreferences.fromSettings(s)),
+      onError: (Object e) => debugPrint('Einheiten: $e'),
+    ),
+  );
+  subscriptions.add(
+    topicSettings.listen((raw) {
+      notifications
+          .applyChannels(NotificationPreferences.parse(raw))
+          .catchError((Object e) => debugPrint('Kanäle: $e'));
+    }, onError: (Object e) => debugPrint('Kanäle: $e')),
+  );
+
+  // Einseitiger Kalender-Export: gleicht bei Änderungen automatisch ab.
+  final calendar = AndroidCalendarGateway();
+  final calendarSync = calendar.isSupported
+      ? (CalendarAutoSync(database, CalendarSyncService(database, calendar))
+          ..start())
+      : null;
+
+  // Startbildschirm-Widgets (Android) und Uhr-Apps (Wear OS, Apple Watch):
+  // Snapshot aktuell halten, Eingaben vom Widget bzw. von der Uhr übernehmen,
+  // Tipps aufs Widget öffnen das passende Ziel.
+  final homeWidgets = _homeWidgets = HomeWidgetSync.isSupported
+      ? (HomeWidgetSync(database)
+          ..onOpen = _openFromWidget
+          ..start())
+      : null;
+
+  return ProfileRuntime(
+    stop: () async {
+      for (final plan in plans) {
+        await plan.dispose();
+      }
+      for (final s in subscriptions) {
+        await s.cancel();
+      }
+      await calendarSync?.dispose();
+      await homeWidgets?.stop();
+    },
+    refresh: () async {
+      final settings = await SettingsRepository(database).get();
+      await notifications.applyChannels(
+        NotificationPreferences.parse(settings.notificationTopics),
+      );
+      for (final plan in plans) {
+        await plan.sync();
+      }
+      calendarSync?.trigger();
+    },
+  );
 }
 
 bool _isKeyUnavailable(Object e) =>
@@ -356,9 +414,17 @@ void _openFromWidget(WidgetLink link) {
 }
 
 class MaiDoctorHubApp extends StatefulWidget {
-  const MaiDoctorHubApp({super.key, required this.database, this.appLock});
+  const MaiDoctorHubApp({
+    super.key,
+    required this.database,
+    this.appLock,
+    this.session,
+  });
 
   final AppDatabase database;
+
+  /// v20: aktives Profil (fehlt in Tests: dann nur die eine Akte).
+  final AppSession? session;
 
   /// Ohne Angabe: Sperre aus (z. B. in Tests).
   final AppLockController? appLock;
@@ -380,7 +446,8 @@ class _MaiDoctorHubAppState extends State<MaiDoctorHubApp> {
 
   @override
   Widget build(BuildContext context) {
-    return DatabaseScope(
+    final session = widget.session;
+    final app = DatabaseScope(
       database: widget.database,
       child: AppLockScope(
         controller: _lock,
@@ -402,16 +469,20 @@ class _MaiDoctorHubAppState extends State<MaiDoctorHubApp> {
           },
           theme: AppTheme.light(),
           builder: (context, child) => AppLockGate(child: child!),
-          home: const _Home(),
+          // Neue Akte → alle Seiten frisch (Streams hängen an der Datenbank).
+          home: _Home(key: ObjectKey(widget.database)),
         ),
       ),
     );
+    return session == null
+        ? app
+        : AppSessionScope(session: session, child: app);
   }
 }
 
 /// Onboarding beim ersten Start, danach die App.
 class _Home extends StatelessWidget {
-  const _Home();
+  const _Home({super.key});
 
   @override
   Widget build(BuildContext context) {

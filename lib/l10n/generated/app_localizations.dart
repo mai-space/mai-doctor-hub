@@ -3482,6 +3482,648 @@ abstract class AppLocalizations {
   /// **'Tippe auf „Erfassen“, um Termine, Symptome, Befunde und mehr festzuhalten — Termine erscheinen danach hier im Zeitstrahl.'**
   String get homeEmptyMessageCapture;
 
+  /// No description provided for @profilesSelfName.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich'**
+  String get profilesSelfName;
+
+  /// No description provided for @profilesTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Profile'**
+  String get profilesTitle;
+
+  /// No description provided for @profilesIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Profil hat eine eigene, verschlüsselte Akte – zum Beispiel für Kinder. Mit Familienserver lassen sich Akten mit dem anderen Elternteil teilen.'**
+  String get profilesIntro;
+
+  /// No description provided for @profilesAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Profil hinzufügen'**
+  String get profilesAdd;
+
+  /// No description provided for @profilesEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Profil bearbeiten'**
+  String get profilesEdit;
+
+  /// No description provided for @profilesActive.
+  ///
+  /// In de, this message translates to:
+  /// **'aktiv'**
+  String get profilesActive;
+
+  /// No description provided for @profilesSharedWith.
+  ///
+  /// In de, this message translates to:
+  /// **'geteilt mit {count}'**
+  String profilesSharedWith(int count);
+
+  /// No description provided for @profilesName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name'**
+  String get profilesName;
+
+  /// No description provided for @profilesBirthYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Geburtsjahr (optional)'**
+  String get profilesBirthYear;
+
+  /// No description provided for @profilesColor.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe'**
+  String get profilesColor;
+
+  /// No description provided for @profilesKindSelf.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Profil'**
+  String get profilesKindSelf;
+
+  /// No description provided for @profilesKindAdult.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwachsen'**
+  String get profilesKindAdult;
+
+  /// No description provided for @profilesKindChild.
+  ///
+  /// In de, this message translates to:
+  /// **'Kind'**
+  String get profilesKindChild;
+
+  /// No description provided for @profilesKindPet.
+  ///
+  /// In de, this message translates to:
+  /// **'Haustier'**
+  String get profilesKindPet;
+
+  /// No description provided for @profilesManage.
+  ///
+  /// In de, this message translates to:
+  /// **'Profile verwalten'**
+  String get profilesManage;
+
+  /// No description provided for @profilesSwitchTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Für wen?'**
+  String get profilesSwitchTitle;
+
+  /// No description provided for @profilesSwitchSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Termine, Medikamente und Befunde gelten für das gewählte Profil.'**
+  String get profilesSwitchSubtitle;
+
+  /// No description provided for @profilesSwitchTooltip.
+  ///
+  /// In de, this message translates to:
+  /// **'Profil wechseln'**
+  String get profilesSwitchTooltip;
+
+  /// No description provided for @profilesShareTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Familie teilen'**
+  String get profilesShareTitle;
+
+  /// No description provided for @profilesShareText.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer soll diese Akte mitführen dürfen? Die Daten bleiben Ende-zu-Ende verschlüsselt.'**
+  String get profilesShareText;
+
+  /// No description provided for @profilesShareNoFamily.
+  ///
+  /// In de, this message translates to:
+  /// **'Lege im Familienserver eine Familie an oder tritt einer bei, um Akten zu teilen.'**
+  String get profilesShareNoFamily;
+
+  /// No description provided for @profilesRemoveTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'„{name}“ entfernen?'**
+  String profilesRemoveTitle(String name);
+
+  /// No description provided for @profilesRemoveText.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Akte dieses Profils wird von diesem Gerät gelöscht (Termine, Medikamente, Berichte). Geteilte Akten bleiben bei den anderen Eltern erhalten.'**
+  String get profilesRemoveText;
+
+  /// No description provided for @profilesRemoveAction.
+  ///
+  /// In de, this message translates to:
+  /// **'Entfernen'**
+  String get profilesRemoveAction;
+
+  /// No description provided for @hubTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Familienserver'**
+  String get hubTitle;
+
+  /// No description provided for @hubTileOff.
+  ///
+  /// In de, this message translates to:
+  /// **'Optional: Akten verschlüsselt zwischen Geräten und mit der Familie abgleichen'**
+  String get hubTileOff;
+
+  /// No description provided for @hubTileConnected.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbunden als {handle}'**
+  String hubTileConnected(String handle);
+
+  /// No description provided for @hubIntroTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dem eigenen Familienserver abgleichen'**
+  String get hubIntroTitle;
+
+  /// No description provided for @hubIntroText.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Mai Hub ist ein Server, den ihr selbst betreibt (z. B. per Docker zu Hause). Er gleicht eure Akten zwischen Geräten ab und teilt sie auf Wunsch mit der Familie.'**
+  String get hubIntroText;
+
+  /// No description provided for @hubIntroE2e.
+  ///
+  /// In de, this message translates to:
+  /// **'Ende-zu-Ende verschlüsselt: Der Server sieht keine Gesundheitsdaten.'**
+  String get hubIntroE2e;
+
+  /// No description provided for @hubIntroOwnServer.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Konto bei Dritten: Die App verbindet sich nur mit der Adresse, die du einträgst.'**
+  String get hubIntroOwnServer;
+
+  /// No description provided for @hubIntroLocalFirst.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Server funktioniert alles wie bisher – lokal auf dem Gerät.'**
+  String get hubIntroLocalFirst;
+
+  /// No description provided for @hubConnect.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get hubConnect;
+
+  /// No description provided for @hubServerHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Adresse des Familienservers oder einen Einladungslink (maihub:1/…) einfügen.'**
+  String get hubServerHint;
+
+  /// No description provided for @hubServerLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Server-Adresse'**
+  String get hubServerLabel;
+
+  /// No description provided for @hubCheck.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get hubCheck;
+
+  /// No description provided for @hubServerOk.
+  ///
+  /// In de, this message translates to:
+  /// **'Server gefunden'**
+  String get hubServerOk;
+
+  /// No description provided for @hubModeRegister.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Konto'**
+  String get hubModeRegister;
+
+  /// No description provided for @hubModePair.
+  ///
+  /// In de, this message translates to:
+  /// **'Koppeln'**
+  String get hubModePair;
+
+  /// No description provided for @hubModeRecover.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellen'**
+  String get hubModeRecover;
+
+  /// No description provided for @hubRegisterText.
+  ///
+  /// In de, this message translates to:
+  /// **'Erstes Gerät: Lege ein Konto an. Für einen bestehenden Server brauchst du eine Einladung eines Familienmitglieds.'**
+  String get hubRegisterText;
+
+  /// No description provided for @hubHandle.
+  ///
+  /// In de, this message translates to:
+  /// **'Name im Server (z. B. joel)'**
+  String get hubHandle;
+
+  /// No description provided for @hubSetupCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Einrichtungscode'**
+  String get hubSetupCode;
+
+  /// No description provided for @hubSetupCodeHelp.
+  ///
+  /// In de, this message translates to:
+  /// **'Steht beim ersten Start im Protokoll des Servers.'**
+  String get hubSetupCodeHelp;
+
+  /// No description provided for @hubInvite.
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung'**
+  String get hubInvite;
+
+  /// No description provided for @hubInviteHelp.
+  ///
+  /// In de, this message translates to:
+  /// **'Einladungslink oder -code eines Familienmitglieds'**
+  String get hubInviteHelp;
+
+  /// No description provided for @hubPairText.
+  ///
+  /// In de, this message translates to:
+  /// **'Du nutzt den Familienserver schon in einer anderen Mai-App oder auf einem anderen Gerät? Dort unter „Weitere App oder Gerät koppeln“ einen Link erzeugen und hier einfügen.'**
+  String get hubPairText;
+
+  /// No description provided for @hubPairLink.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopplungslink (maihub:1/link…)'**
+  String get hubPairLink;
+
+  /// No description provided for @hubRecoverText.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Geräte verloren? Mit dem Wiederherstellungsschlüssel kommst du wieder an dein Konto.'**
+  String get hubRecoverText;
+
+  /// No description provided for @hubRecoveryKey.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellungsschlüssel'**
+  String get hubRecoveryKey;
+
+  /// No description provided for @hubConnectedAs.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbunden als {handle}'**
+  String hubConnectedAs(String handle);
+
+  /// No description provided for @hubSyncing.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleicht ab…'**
+  String get hubSyncing;
+
+  /// No description provided for @hubLastSync.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt abgeglichen: {when}'**
+  String hubLastSync(String when);
+
+  /// No description provided for @hubSyncNow.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt abgleichen'**
+  String get hubSyncNow;
+
+  /// No description provided for @hubFamilyTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Familie'**
+  String get hubFamilyTitle;
+
+  /// No description provided for @hubFamilyNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Familie. Lege eine an und lade Familienmitglieder ein, um Akten (z. B. eines Kindes) gemeinsam zu führen.'**
+  String get hubFamilyNone;
+
+  /// No description provided for @hubFamilyCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'Familie anlegen'**
+  String get hubFamilyCreate;
+
+  /// No description provided for @hubFamilyName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name der Familie'**
+  String get hubFamilyName;
+
+  /// No description provided for @hubRoleAdmin.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwaltung'**
+  String get hubRoleAdmin;
+
+  /// No description provided for @hubRoleMember.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitglied'**
+  String get hubRoleMember;
+
+  /// No description provided for @hubInviteCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'Familienmitglied einladen'**
+  String get hubInviteCreate;
+
+  /// No description provided for @hubInviteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung'**
+  String get hubInviteTitle;
+
+  /// No description provided for @hubInviteShowText.
+  ///
+  /// In de, this message translates to:
+  /// **'QR-Code in der Mai-App des Familienmitglieds scannen oder den Link senden. Gilt 72 Stunden, einmal.'**
+  String get hubInviteShowText;
+
+  /// No description provided for @hubAiTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'KI'**
+  String get hubAiTitle;
+
+  /// No description provided for @hubAiText.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Assistent kann Gemma auf diesem Gerät nutzen oder die KI eures Familienservers.'**
+  String get hubAiText;
+
+  /// No description provided for @hubAiDevice.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Gerät'**
+  String get hubAiDevice;
+
+  /// No description provided for @hubAiDeviceText.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts verlässt das Gerät (Modell-Download nötig).'**
+  String get hubAiDeviceText;
+
+  /// No description provided for @hubAiServer.
+  ///
+  /// In de, this message translates to:
+  /// **'Familienserver'**
+  String get hubAiServer;
+
+  /// No description provided for @hubAiServerText.
+  ///
+  /// In de, this message translates to:
+  /// **'Frage und Akte-Auszug gehen an euren Server und werden dort nicht gespeichert.'**
+  String get hubAiServerText;
+
+  /// No description provided for @hubAiServerOff.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf eurem Server ist keine KI eingerichtet.'**
+  String get hubAiServerOff;
+
+  /// No description provided for @hubAiNotAllowed.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diese App in der Familie nicht freigegeben.'**
+  String get hubAiNotAllowed;
+
+  /// No description provided for @hubAiNotConnected.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Familienserver verbunden.'**
+  String get hubAiNotConnected;
+
+  /// No description provided for @hubAiModelName.
+  ///
+  /// In de, this message translates to:
+  /// **'KI des Familienservers'**
+  String get hubAiModelName;
+
+  /// No description provided for @hubAiAllowFamily.
+  ///
+  /// In de, this message translates to:
+  /// **'KI für „Ärzte“ in der Familie freigeben'**
+  String get hubAiAllowFamily;
+
+  /// No description provided for @hubAiConsentTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'KI des Familienservers nutzen?'**
+  String get hubAiConsentTitle;
+
+  /// No description provided for @hubAiConsentText.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Frage und der dazu passende Auszug aus der Akte gehen im Klartext an euren Familienserver. Der Server speichert und protokolliert keine Inhalte. Für mehr Privatsphäre nutze die KI auf dem Gerät.'**
+  String get hubAiConsentText;
+
+  /// No description provided for @hubAiConsentAccept.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstanden, nutzen'**
+  String get hubAiConsentAccept;
+
+  /// No description provided for @hubDevicesTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Geräte und Konto'**
+  String get hubDevicesTitle;
+
+  /// No description provided for @hubPairOther.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitere App oder Gerät koppeln'**
+  String get hubPairOther;
+
+  /// No description provided for @hubPairOtherText.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Mai-Apps (Budget, Fitness …) oder ein zweites Handy mit diesem Konto verbinden.'**
+  String get hubPairOtherText;
+
+  /// No description provided for @hubPairShowText.
+  ///
+  /// In de, this message translates to:
+  /// **'In der anderen App „Koppeln“ wählen und diesen Link einfügen oder den QR-Code scannen. Wer den Link hat, bekommt Zugriff auf dein Konto – nur selbst verwenden. Gilt 10 Minuten.'**
+  String get hubPairShowText;
+
+  /// No description provided for @hubRecoveryCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellungsschlüssel'**
+  String get hubRecoveryCreate;
+
+  /// No description provided for @hubRecoveryCreateText.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne ihn sind bei Verlust aller Geräte die Daten weg.'**
+  String get hubRecoveryCreateText;
+
+  /// No description provided for @hubRecoveryShowText.
+  ///
+  /// In de, this message translates to:
+  /// **'Schreibe diesen Schlüssel auf oder drucke ihn aus und bewahre ihn sicher auf. Er wird nicht noch einmal angezeigt; ein neuer ersetzt den alten.'**
+  String get hubRecoveryShowText;
+
+  /// No description provided for @hubRecoveryWritten.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeschrieben'**
+  String get hubRecoveryWritten;
+
+  /// No description provided for @hubFingerprint.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherheitscode'**
+  String get hubFingerprint;
+
+  /// No description provided for @hubCopy.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopieren'**
+  String get hubCopy;
+
+  /// No description provided for @hubShare.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilen'**
+  String get hubShare;
+
+  /// No description provided for @hubDisconnect.
+  ///
+  /// In de, this message translates to:
+  /// **'Trennen'**
+  String get hubDisconnect;
+
+  /// No description provided for @hubDisconnectTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Familienserver trennen?'**
+  String get hubDisconnectTitle;
+
+  /// No description provided for @hubDisconnectText.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Daten bleiben auf diesem Gerät. Es wird nicht mehr abgeglichen; zum erneuten Verbinden brauchst du einen Kopplungslink oder den Wiederherstellungsschlüssel.'**
+  String get hubDisconnectText;
+
+  /// No description provided for @hubErrorUnreachable.
+  ///
+  /// In de, this message translates to:
+  /// **'Server nicht erreichbar: {error}'**
+  String hubErrorUnreachable(String error);
+
+  /// No description provided for @hubErrorIncompatible.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist kein kompatibler Mai Hub (Protokoll 1).'**
+  String get hubErrorIncompatible;
+
+  /// No description provided for @hubErrorAddress.
+  ///
+  /// In de, this message translates to:
+  /// **'Ungültige Adresse.'**
+  String get hubErrorAddress;
+
+  /// No description provided for @hubErrorHttps.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur HTTPS-Adressen (Ausnahme: localhost zum Testen).'**
+  String get hubErrorHttps;
+
+  /// No description provided for @hubErrorServer.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehler vom Server: {error}'**
+  String hubErrorServer(String error);
+
+  /// No description provided for @hubErrorFingerprint.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Sicherheitscode der Einladung passt zu keinem Familienmitglied. Bitte eine neue Einladung anfordern.'**
+  String get hubErrorFingerprint;
+
+  /// No description provided for @hubErrorLink.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein gültiger Kopplungslink.'**
+  String get hubErrorLink;
+
+  /// No description provided for @hubErrorRecovery.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellung fehlgeschlagen: {error}'**
+  String hubErrorRecovery(String error);
+
+  /// No description provided for @hubErrorIdentityChanged.
+  ///
+  /// In de, this message translates to:
+  /// **'Achtung: Der Sicherheitscode von {who} hat sich geändert. Abgleich mit diesem Konto angehalten – bitte persönlich nachfragen.'**
+  String hubErrorIdentityChanged(String who);
+
+  /// No description provided for @hubErrorSync.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgleich fehlgeschlagen: {error}'**
+  String hubErrorSync(String error);
+
+  /// No description provided for @hubErrorHandle.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen Namen eingeben.'**
+  String get hubErrorHandle;
+
+  /// No description provided for @settingsHubSyncTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Lokal zuerst, verschlüsselt abgeglichen'**
+  String get settingsHubSyncTitle;
+
+  /// No description provided for @settingsHubSyncSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Daten liegen auf dem Gerät und Ende-zu-Ende verschlüsselt auf eurem Familienserver.'**
+  String get settingsHubSyncSubtitle;
+
+  /// No description provided for @settingsProfilesTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Profile'**
+  String get settingsProfilesTitle;
+
+  /// No description provided for @settingsProfilesSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Akten für weitere Personen, z. B. Kinder'**
+  String get settingsProfilesSubtitle;
+
+  /// No description provided for @hubWaitingForKeys.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf Freigabe durch ein Familienmitglied – das geschieht automatisch, sobald dessen App das nächste Mal abgleicht.'**
+  String get hubWaitingForKeys;
+
   /// No description provided for @measureIntensity.
   ///
   /// In de, this message translates to:

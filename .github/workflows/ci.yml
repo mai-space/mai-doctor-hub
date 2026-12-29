@@ -82,6 +82,54 @@ jobs:
       - name: Test
         run: dart test
 
+  # v20: Sync und Profile gegen einen echten Mai Hub (app-hub, Go).
+  hub-e2e:
+    name: Hub sync (end-to-end)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout Mai Hub
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: mai-space/app-hub
+          path: app-hub
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: app-hub/server/go.mod
+          cache-dependency-path: app-hub/server/go.sum
+
+      - name: Start hub
+        working-directory: app-hub/server
+        run: |
+          go build -o "$RUNNER_TEMP/mai-hub" ./cmd/mai-hub
+          HUB_DATA_DIR="$RUNNER_TEMP/hub" HUB_SETUP_CODE=ci HUB_ADDR=127.0.0.1:8080 \
+            nohup "$RUNNER_TEMP/mai-hub" > "$RUNNER_TEMP/hub.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8080/healthz && break
+            sleep 1
+          done
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.6"
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: End-to-end test
+        env:
+          HUB_E2E_URL: http://127.0.0.1:8080
+          HUB_E2E_SETUP: ci
+        run: flutter test test/hub_e2e_test.dart
+
   build-apk:
     name: Release APK
     needs: [analyze-test, dart-packages]

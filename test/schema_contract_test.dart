@@ -15,7 +15,7 @@ Future<String> currentSchema() async {
   final rows = await db
       .customSelect(
         "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL "
-        "AND name NOT LIKE 'records_fts_%' ORDER BY name",
+        "AND name NOT LIKE 'records_fts_%' ORDER BY type = 'trigger', name",
       )
       .get();
   await db.close();

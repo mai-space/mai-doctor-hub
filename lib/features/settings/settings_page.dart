@@ -4,7 +4,11 @@ import '../../data/app_database.dart';
 import '../../data/database_provider.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../l10n/l10n.dart';
+import '../../services/hub/hub_service.dart';
+import '../../services/profiles/app_session.dart';
 import '../archive/archive_page.dart';
+import '../hub/hub_page.dart';
+import '../profiles/profiles_page.dart';
 import '../cycle/cycle_settings_section.dart';
 import '../psych/psych_settings_section.dart';
 import 'appointment_reminders_tile.dart';
@@ -59,13 +63,39 @@ class SettingsPage extends StatelessWidget {
                 color: theme.colorScheme.primaryContainer.withValues(
                   alpha: 0.45,
                 ),
-                child: ListTile(
-                  leading: const Icon(Icons.lock_outline),
-                  title: Text(l10n.settingsLocalOnlyTitle),
-                  subtitle: Text(l10n.settingsLocalOnlySubtitle),
-                ),
+                child: HubService.instance?.connected == true
+                    ? ListTile(
+                        leading: const Icon(Icons.lock_outline),
+                        title: Text(l10n.settingsHubSyncTitle),
+                        subtitle: Text(l10n.settingsHubSyncSubtitle),
+                      )
+                    : ListTile(
+                        leading: const Icon(Icons.lock_outline),
+                        title: Text(l10n.settingsLocalOnlyTitle),
+                        subtitle: Text(l10n.settingsLocalOnlySubtitle),
+                      ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
+              // v20: Profile und optionaler Familienserver.
+              if (AppSessionScope.maybeOf(context) != null)
+                ListTile(
+                  key: const ValueKey('settings-profiles'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.people_outline),
+                  title: Text(l10n.settingsProfilesTitle),
+                  subtitle: Text(l10n.settingsProfilesSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AppSessionScope(
+                        session: AppSessionScope.maybeOf(context)!,
+                        child: const ProfilesPage(),
+                      ),
+                    ),
+                  ),
+                ),
+              const HubSettingsTile(),
+              const SizedBox(height: 16),
               const RemindersSection(),
               const SizedBox(height: 8),
               AppointmentRemindersTile(settings: settings),

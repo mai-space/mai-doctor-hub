@@ -70,6 +70,14 @@ dependencies:
   video_player: ^2.14.1
   audioplayers: ^6.8.1
   flutter_markdown_plus: ^1.0.12
+  # v20: optionaler, Ende-zu-Ende-verschlüsselter Familien-Sync (Mai Hub).
+  mai_hub_client:
+    git:
+      url: https://github.com/mai-space/app-hub.git
+      path: clients/dart/mai_hub_client
+      ref: main
+  # QR-Codes für Einladungen und Geräte-Kopplung (reines Dart).
+  qr_flutter: ^4.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

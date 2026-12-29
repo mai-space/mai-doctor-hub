@@ -2012,6 +2012,378 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap “Add” to record appointments, symptoms, reports and more — appointments will then show up here in the timeline.';
 
   @override
+  String get profilesSelfName => 'Me';
+
+  @override
+  String get profilesTitle => 'Profiles';
+
+  @override
+  String get profilesIntro =>
+      'Each profile has its own encrypted record, for example for children. With a family server you can share a record with the other parent.';
+
+  @override
+  String get profilesAdd => 'Add profile';
+
+  @override
+  String get profilesEdit => 'Edit profile';
+
+  @override
+  String get profilesActive => 'active';
+
+  @override
+  String profilesSharedWith(int count) {
+    return 'shared with $count';
+  }
+
+  @override
+  String get profilesName => 'Name';
+
+  @override
+  String get profilesBirthYear => 'Year of birth (optional)';
+
+  @override
+  String get profilesColor => 'Colour';
+
+  @override
+  String get profilesKindSelf => 'My profile';
+
+  @override
+  String get profilesKindAdult => 'Adult';
+
+  @override
+  String get profilesKindChild => 'Child';
+
+  @override
+  String get profilesKindPet => 'Pet';
+
+  @override
+  String get profilesManage => 'Manage profiles';
+
+  @override
+  String get profilesSwitchTitle => 'For whom?';
+
+  @override
+  String get profilesSwitchSubtitle =>
+      'Appointments, medications and reports belong to the selected profile.';
+
+  @override
+  String get profilesSwitchTooltip => 'Switch profile';
+
+  @override
+  String get profilesShareTitle => 'Share with family';
+
+  @override
+  String get profilesShareText =>
+      'Who may keep this record too? The data stays end-to-end encrypted.';
+
+  @override
+  String get profilesShareNoFamily =>
+      'Create or join a family on the family server to share records.';
+
+  @override
+  String profilesRemoveTitle(String name) {
+    return 'Remove “$name”?';
+  }
+
+  @override
+  String get profilesRemoveText =>
+      'This profile\'s record is deleted from this device (appointments, medications, reports). Shared records stay with the other parents.';
+
+  @override
+  String get profilesRemoveAction => 'Remove';
+
+  @override
+  String get hubTitle => 'Family server';
+
+  @override
+  String get hubTileOff =>
+      'Optional: sync records encrypted across devices and with your family';
+
+  @override
+  String hubTileConnected(String handle) {
+    return 'Connected as $handle';
+  }
+
+  @override
+  String get hubIntroTitle => 'Sync with your own family server';
+
+  @override
+  String get hubIntroText =>
+      'Mai Hub is a server you run yourselves (e.g. with Docker at home). It syncs your records between devices and, if you like, shares them with your family.';
+
+  @override
+  String get hubIntroE2e =>
+      'End-to-end encrypted: the server never sees health data.';
+
+  @override
+  String get hubIntroOwnServer =>
+      'No third-party account: the app only connects to the address you enter.';
+
+  @override
+  String get hubIntroLocalFirst =>
+      'Without a server everything works as before, locally on the device.';
+
+  @override
+  String get hubConnect => 'Connect';
+
+  @override
+  String get hubServerHint =>
+      'Enter the family server address or paste an invite link (maihub:1/…).';
+
+  @override
+  String get hubServerLabel => 'Server address';
+
+  @override
+  String get hubCheck => 'Check';
+
+  @override
+  String get hubServerOk => 'Server found';
+
+  @override
+  String get hubModeRegister => 'New account';
+
+  @override
+  String get hubModePair => 'Pair';
+
+  @override
+  String get hubModeRecover => 'Recover';
+
+  @override
+  String get hubRegisterText =>
+      'First device: create an account. On an existing server you need an invite from a family member.';
+
+  @override
+  String get hubHandle => 'Name on the server (e.g. alex)';
+
+  @override
+  String get hubSetupCode => 'Setup code';
+
+  @override
+  String get hubSetupCodeHelp => 'Shown in the server log on first start.';
+
+  @override
+  String get hubInvite => 'Invite';
+
+  @override
+  String get hubInviteHelp => 'Invite link or code from a family member';
+
+  @override
+  String get hubPairText =>
+      'Already using the family server in another Mai app or on another device? Create a link there under “Pair another app or device” and paste it here.';
+
+  @override
+  String get hubPairLink => 'Pairing link (maihub:1/link…)';
+
+  @override
+  String get hubRecoverText =>
+      'Lost all devices? Your recovery key gets you back into your account.';
+
+  @override
+  String get hubRecoveryKey => 'Recovery key';
+
+  @override
+  String hubConnectedAs(String handle) {
+    return 'Connected as $handle';
+  }
+
+  @override
+  String get hubSyncing => 'Syncing…';
+
+  @override
+  String hubLastSync(String when) {
+    return 'Last synced: $when';
+  }
+
+  @override
+  String get hubSyncNow => 'Sync now';
+
+  @override
+  String get hubFamilyTitle => 'Family';
+
+  @override
+  String get hubFamilyNone =>
+      'No family yet. Create one and invite family members to keep records (e.g. a child\'s) together.';
+
+  @override
+  String get hubFamilyCreate => 'Create family';
+
+  @override
+  String get hubFamilyName => 'Family name';
+
+  @override
+  String get hubRoleAdmin => 'Admin';
+
+  @override
+  String get hubRoleMember => 'Member';
+
+  @override
+  String get hubInviteCreate => 'Invite family member';
+
+  @override
+  String get hubInviteTitle => 'Invite';
+
+  @override
+  String get hubInviteShowText =>
+      'Scan the QR code in your family member\'s Mai app or send the link. Valid once for 72 hours.';
+
+  @override
+  String get hubAiTitle => 'AI';
+
+  @override
+  String get hubAiText =>
+      'The assistant can use Gemma on this device or your family server\'s AI.';
+
+  @override
+  String get hubAiDevice => 'On this device';
+
+  @override
+  String get hubAiDeviceText =>
+      'Nothing leaves the device (model download needed).';
+
+  @override
+  String get hubAiServer => 'Family server';
+
+  @override
+  String get hubAiServerText =>
+      'Question and record excerpt go to your server and are not stored there.';
+
+  @override
+  String get hubAiServerOff => 'No AI is set up on your server.';
+
+  @override
+  String get hubAiNotAllowed => 'Not enabled for this app in your family.';
+
+  @override
+  String get hubAiNotConnected => 'No family server connected.';
+
+  @override
+  String get hubAiModelName => 'Family server AI';
+
+  @override
+  String get hubAiAllowFamily => 'Allow AI for this app in the family';
+
+  @override
+  String get hubAiConsentTitle => 'Use the family server\'s AI?';
+
+  @override
+  String get hubAiConsentText =>
+      'Your question and the matching excerpt of your record go to your family server in plain text. The server stores and logs no content. For more privacy use the on-device AI.';
+
+  @override
+  String get hubAiConsentAccept => 'Understood, use it';
+
+  @override
+  String get hubDevicesTitle => 'Devices and account';
+
+  @override
+  String get hubPairOther => 'Pair another app or device';
+
+  @override
+  String get hubPairOtherText =>
+      'Connect other Mai apps (budget, fitness …) or a second phone to this account.';
+
+  @override
+  String get hubPairShowText =>
+      'Choose “Pair” in the other app and paste this link or scan the QR code. Anyone with the link gets access to your account, so only use it yourself. Valid for 10 minutes.';
+
+  @override
+  String get hubRecoveryCreate => 'Recovery key';
+
+  @override
+  String get hubRecoveryCreateText =>
+      'Without it your data is gone if you lose all devices.';
+
+  @override
+  String get hubRecoveryShowText =>
+      'Write this key down or print it and keep it safe. It is not shown again; a new key replaces the old one.';
+
+  @override
+  String get hubRecoveryWritten => 'Written down';
+
+  @override
+  String get hubFingerprint => 'Safety code';
+
+  @override
+  String get hubCopy => 'Copy';
+
+  @override
+  String get hubShare => 'Share';
+
+  @override
+  String get hubDisconnect => 'Disconnect';
+
+  @override
+  String get hubDisconnectTitle => 'Disconnect from the family server?';
+
+  @override
+  String get hubDisconnectText =>
+      'The data stays on this device. Syncing stops; to reconnect you need a pairing link or the recovery key.';
+
+  @override
+  String hubErrorUnreachable(String error) {
+    return 'Server not reachable: $error';
+  }
+
+  @override
+  String get hubErrorIncompatible =>
+      'This is not a compatible Mai Hub (protocol 1).';
+
+  @override
+  String get hubErrorAddress => 'Invalid address.';
+
+  @override
+  String get hubErrorHttps =>
+      'HTTPS addresses only (except localhost for testing).';
+
+  @override
+  String hubErrorServer(String error) {
+    return 'Server error: $error';
+  }
+
+  @override
+  String get hubErrorFingerprint =>
+      'The invite\'s safety code matches no family member. Please ask for a new invite.';
+
+  @override
+  String get hubErrorLink => 'Not a valid pairing link.';
+
+  @override
+  String hubErrorRecovery(String error) {
+    return 'Recovery failed: $error';
+  }
+
+  @override
+  String hubErrorIdentityChanged(String who) {
+    return 'Warning: the safety code of $who has changed. Syncing with this account is paused; please check in person.';
+  }
+
+  @override
+  String hubErrorSync(String error) {
+    return 'Sync failed: $error';
+  }
+
+  @override
+  String get hubErrorHandle => 'Please enter a name.';
+
+  @override
+  String get settingsHubSyncTitle => 'Local first, synced encrypted';
+
+  @override
+  String get settingsHubSyncSubtitle =>
+      'Data lives on the device and end-to-end encrypted on your family server.';
+
+  @override
+  String get settingsProfilesTitle => 'Profiles';
+
+  @override
+  String get settingsProfilesSubtitle =>
+      'Records for more people, e.g. children';
+
+  @override
+  String get hubWaitingForKeys =>
+      'Waiting for a family member to grant access. This happens automatically the next time their app syncs.';
+
+  @override
   String get measureIntensity => 'Intensity 0–10';
 
   @override

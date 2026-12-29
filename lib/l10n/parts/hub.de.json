@@ -1,0 +1,179 @@
+{
+  "profilesSelfName": "Ich",
+  "profilesTitle": "Profile",
+  "profilesIntro": "Jedes Profil hat eine eigene, verschlüsselte Akte – zum Beispiel für Kinder. Mit Familienserver lassen sich Akten mit dem anderen Elternteil teilen.",
+  "profilesAdd": "Profil hinzufügen",
+  "profilesEdit": "Profil bearbeiten",
+  "profilesActive": "aktiv",
+  "profilesSharedWith": "geteilt mit {count}",
+  "@profilesSharedWith": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilesName": "Name",
+  "profilesBirthYear": "Geburtsjahr (optional)",
+  "profilesColor": "Farbe",
+  "profilesKindSelf": "Mein Profil",
+  "profilesKindAdult": "Erwachsen",
+  "profilesKindChild": "Kind",
+  "profilesKindPet": "Haustier",
+  "profilesManage": "Profile verwalten",
+  "profilesSwitchTitle": "Für wen?",
+  "profilesSwitchSubtitle": "Termine, Medikamente und Befunde gelten für das gewählte Profil.",
+  "profilesSwitchTooltip": "Profil wechseln",
+  "profilesShareTitle": "Mit Familie teilen",
+  "profilesShareText": "Wer soll diese Akte mitführen dürfen? Die Daten bleiben Ende-zu-Ende verschlüsselt.",
+  "profilesShareNoFamily": "Lege im Familienserver eine Familie an oder tritt einer bei, um Akten zu teilen.",
+  "profilesRemoveTitle": "„{name}“ entfernen?",
+  "@profilesRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilesRemoveText": "Die Akte dieses Profils wird von diesem Gerät gelöscht (Termine, Medikamente, Berichte). Geteilte Akten bleiben bei den anderen Eltern erhalten.",
+  "profilesRemoveAction": "Entfernen",
+  "hubTitle": "Familienserver",
+  "hubTileOff": "Optional: Akten verschlüsselt zwischen Geräten und mit der Familie abgleichen",
+  "hubTileConnected": "Verbunden als {handle}",
+  "@hubTileConnected": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubIntroTitle": "Mit dem eigenen Familienserver abgleichen",
+  "hubIntroText": "Der Mai Hub ist ein Server, den ihr selbst betreibt (z. B. per Docker zu Hause). Er gleicht eure Akten zwischen Geräten ab und teilt sie auf Wunsch mit der Familie.",
+  "hubIntroE2e": "Ende-zu-Ende verschlüsselt: Der Server sieht keine Gesundheitsdaten.",
+  "hubIntroOwnServer": "Kein Konto bei Dritten: Die App verbindet sich nur mit der Adresse, die du einträgst.",
+  "hubIntroLocalFirst": "Ohne Server funktioniert alles wie bisher – lokal auf dem Gerät.",
+  "hubConnect": "Verbinden",
+  "hubServerHint": "Adresse des Familienservers oder einen Einladungslink (maihub:1/…) einfügen.",
+  "hubServerLabel": "Server-Adresse",
+  "hubCheck": "Prüfen",
+  "hubServerOk": "Server gefunden",
+  "hubModeRegister": "Neues Konto",
+  "hubModePair": "Koppeln",
+  "hubModeRecover": "Wiederherstellen",
+  "hubRegisterText": "Erstes Gerät: Lege ein Konto an. Für einen bestehenden Server brauchst du eine Einladung eines Familienmitglieds.",
+  "hubHandle": "Name im Server (z. B. joel)",
+  "hubSetupCode": "Einrichtungscode",
+  "hubSetupCodeHelp": "Steht beim ersten Start im Protokoll des Servers.",
+  "hubInvite": "Einladung",
+  "hubInviteHelp": "Einladungslink oder -code eines Familienmitglieds",
+  "hubPairText": "Du nutzt den Familienserver schon in einer anderen Mai-App oder auf einem anderen Gerät? Dort unter „Weitere App oder Gerät koppeln“ einen Link erzeugen und hier einfügen.",
+  "hubPairLink": "Kopplungslink (maihub:1/link…)",
+  "hubRecoverText": "Alle Geräte verloren? Mit dem Wiederherstellungsschlüssel kommst du wieder an dein Konto.",
+  "hubRecoveryKey": "Wiederherstellungsschlüssel",
+  "hubConnectedAs": "Verbunden als {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncing": "Gleicht ab…",
+  "hubLastSync": "Zuletzt abgeglichen: {when}",
+  "@hubLastSync": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncNow": "Jetzt abgleichen",
+  "hubFamilyTitle": "Familie",
+  "hubFamilyNone": "Noch keine Familie. Lege eine an und lade Familienmitglieder ein, um Akten (z. B. eines Kindes) gemeinsam zu führen.",
+  "hubFamilyCreate": "Familie anlegen",
+  "hubFamilyName": "Name der Familie",
+  "hubRoleAdmin": "Verwaltung",
+  "hubRoleMember": "Mitglied",
+  "hubInviteCreate": "Familienmitglied einladen",
+  "hubInviteTitle": "Einladung",
+  "hubInviteShowText": "QR-Code in der Mai-App des Familienmitglieds scannen oder den Link senden. Gilt 72 Stunden, einmal.",
+  "hubAiTitle": "KI",
+  "hubAiText": "Der Assistent kann Gemma auf diesem Gerät nutzen oder die KI eures Familienservers.",
+  "hubAiDevice": "Auf diesem Gerät",
+  "hubAiDeviceText": "Nichts verlässt das Gerät (Modell-Download nötig).",
+  "hubAiServer": "Familienserver",
+  "hubAiServerText": "Frage und Akte-Auszug gehen an euren Server und werden dort nicht gespeichert.",
+  "hubAiServerOff": "Auf eurem Server ist keine KI eingerichtet.",
+  "hubAiNotAllowed": "Für diese App in der Familie nicht freigegeben.",
+  "hubAiNotConnected": "Kein Familienserver verbunden.",
+  "hubAiModelName": "KI des Familienservers",
+  "hubAiAllowFamily": "KI für „Ärzte“ in der Familie freigeben",
+  "hubAiConsentTitle": "KI des Familienservers nutzen?",
+  "hubAiConsentText": "Deine Frage und der dazu passende Auszug aus der Akte gehen im Klartext an euren Familienserver. Der Server speichert und protokolliert keine Inhalte. Für mehr Privatsphäre nutze die KI auf dem Gerät.",
+  "hubAiConsentAccept": "Verstanden, nutzen",
+  "hubDevicesTitle": "Geräte und Konto",
+  "hubPairOther": "Weitere App oder Gerät koppeln",
+  "hubPairOtherText": "Andere Mai-Apps (Budget, Fitness …) oder ein zweites Handy mit diesem Konto verbinden.",
+  "hubPairShowText": "In der anderen App „Koppeln“ wählen und diesen Link einfügen oder den QR-Code scannen. Wer den Link hat, bekommt Zugriff auf dein Konto – nur selbst verwenden. Gilt 10 Minuten.",
+  "hubRecoveryCreate": "Wiederherstellungsschlüssel",
+  "hubRecoveryCreateText": "Ohne ihn sind bei Verlust aller Geräte die Daten weg.",
+  "hubRecoveryShowText": "Schreibe diesen Schlüssel auf oder drucke ihn aus und bewahre ihn sicher auf. Er wird nicht noch einmal angezeigt; ein neuer ersetzt den alten.",
+  "hubRecoveryWritten": "Aufgeschrieben",
+  "hubFingerprint": "Sicherheitscode",
+  "hubCopy": "Kopieren",
+  "hubShare": "Teilen",
+  "hubDisconnect": "Trennen",
+  "hubDisconnectTitle": "Vom Familienserver trennen?",
+  "hubDisconnectText": "Die Daten bleiben auf diesem Gerät. Es wird nicht mehr abgeglichen; zum erneuten Verbinden brauchst du einen Kopplungslink oder den Wiederherstellungsschlüssel.",
+  "hubErrorUnreachable": "Server nicht erreichbar: {error}",
+  "@hubErrorUnreachable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorIncompatible": "Das ist kein kompatibler Mai Hub (Protokoll 1).",
+  "hubErrorAddress": "Ungültige Adresse.",
+  "hubErrorHttps": "Nur HTTPS-Adressen (Ausnahme: localhost zum Testen).",
+  "hubErrorServer": "Fehler vom Server: {error}",
+  "@hubErrorServer": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorFingerprint": "Der Sicherheitscode der Einladung passt zu keinem Familienmitglied. Bitte eine neue Einladung anfordern.",
+  "hubErrorLink": "Kein gültiger Kopplungslink.",
+  "hubErrorRecovery": "Wiederherstellung fehlgeschlagen: {error}",
+  "@hubErrorRecovery": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorIdentityChanged": "Achtung: Der Sicherheitscode von {who} hat sich geändert. Abgleich mit diesem Konto angehalten – bitte persönlich nachfragen.",
+  "@hubErrorIdentityChanged": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorSync": "Abgleich fehlgeschlagen: {error}",
+  "@hubErrorSync": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubErrorHandle": "Bitte einen Namen eingeben.",
+  "settingsHubSyncTitle": "Lokal zuerst, verschlüsselt abgeglichen",
+  "settingsHubSyncSubtitle": "Daten liegen auf dem Gerät und Ende-zu-Ende verschlüsselt auf eurem Familienserver.",
+  "settingsProfilesTitle": "Profile",
+  "settingsProfilesSubtitle": "Akten für weitere Personen, z. B. Kinder",
+  "hubWaitingForKeys": "Warte auf Freigabe durch ein Familienmitglied – das geschieht automatisch, sobald dessen App das nächste Mal abgleicht."
+}
