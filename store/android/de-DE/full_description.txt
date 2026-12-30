@@ -1,25 +1,34 @@
-Ärzte ist deine persönliche Gesundheitsakte für das Handy: Arzttermine, Symptome, Medikamente, Impfungen und Befunde an einem Ort – übersichtlich, auf Deutsch und Englisch, und ohne dass deine Daten dein Gerät verlassen.
+Ärzte ist die Gesundheitsakte für dich und deine Familie: Arzttermine, Symptome, Medikamente, Impfungen und Befunde an einem Ort – übersichtlich, auf Deutsch und Englisch, verschlüsselt auf deinem Handy. Auf Wunsch gleichst du Akten über deinen eigenen Familienserver ab, Ende-zu-Ende verschlüsselt.
 
 PRIVAT VON ANFANG AN
-• Kein Konto, keine Anmeldung, kein Server: Alles bleibt auf deinem Handy.
+• Lokal zuerst: Alles funktioniert ohne Konto und ohne Server, deine Daten bleiben auf deinem Handy.
 • Die Datenbank und angehängte Dateien sind verschlüsselt; der Schlüssel liegt geschützt im Android-Keystore.
 • Keine Werbung, kein Tracking, keine Analyse-Dienste.
-• Kein Cloud-Backup durch Android – Sicherungen machst du selbst, als verschlüsselte Datei mit deinem Passwort.
+• Kein Cloud-Backup durch Android und keine Cloud des Anbieters – Sicherungen machst du selbst, als verschlüsselte Datei mit deinem Passwort.
 • Optionale App-Sperre mit Biometrie oder Geräte-PIN. Inhalte erscheinen dann nicht in Screenshots oder der App-Übersicht.
 
+FÜR DIE GANZE FAMILIE
+• Profile für dich, weitere Erwachsene, Kinder und Haustiere – jedes mit eigener, getrennt verschlüsselter Akte.
+• „Für wen?“ auf dem Startbildschirm: Termine, Medikamente und Befunde gelten für das gewählte Profil.
+
+FAMILIENSERVER (OPTIONAL)
+• Abgleich über den Mai Hub, einen Server, den ihr selbst betreibt. Die App verbindet sich nur mit der Adresse, die du einträgst, und nur per HTTPS.
+• Ende-zu-Ende verschlüsselt: Der Server sieht keine Gesundheitsdaten, auch Berichte und Fotos nicht.
+• Deine eigene Akte auf all deinen Geräten; die Akte eines Kindes gemeinsam mit dem anderen Elternteil führen.
+• Einladen per QR-Code, Wiederherstellungsschlüssel für den Notfall.
+
 TERMINE IM BLICK
-• Zeitstrahl mit kommenden und vergangenen Terminen, dazu Kalender mit Tag-, Wochen-, Monats- und Jahresansicht.
+• Zeitstrahl und Kalender mit Tag-, Wochen-, Monats- und Jahresansicht.
 • Erinnerungen vor dem Termin – lokal auf dem Gerät, ohne Push-Server.
-• Auf Wunsch einseitiger Export in deinen Gerätekalender. Übertragen werden nur „Arzttermin“, Arzt und Ort – keine Diagnosen oder Notizen.
+• Optionaler Export in den Gerätekalender – nur „Arzttermin“, Arzt und Ort, keine Diagnosen.
 
 SYMPTOME UND VERLAUF
 • Symptome mit Stärke 0–10 oder Messwerten wie Temperatur, Puls oder Blutdruck festhalten.
-• Kurze Check-ins am Morgen und Abend, auf Wunsch mit Schlaf, Energie und Tagebuch.
-• Verlaufsdiagramme zeigen, wie sich Beschwerden über Tage und Wochen entwickeln.
+• Check-ins am Morgen und Abend, Verlaufsdiagramme über Tage und Wochen.
 • Fotos, Videos und Sprachnotizen als Belege direkt am Symptom.
 
 MEDIKAMENTE UND IMPFUNGEN
-• Medikamente mit Dosis und Einnahmezeiten, Erinnerung zur Einnahme und Abhaken mit einem Tipp.
+• Medikamente mit Dosis und Einnahmezeiten und Erinnerung zur Einnahme.
 • Impfungen mit Datum, Charge und nächster Auffrischung.
 
 BEFUNDE UND DOKUMENTE
@@ -31,7 +40,7 @@ GUT VORBEREITET ZUM ARZTBESUCH
 • Fragen, Symptom-Verläufe, Medikamente und Impfungen auf einen Blick – als PDF zum Zeigen oder Teilen.
 
 WIDGETS UND UHR
-• Startbildschirm-Widgets für nächsten Termin, Check-in und Medikamente heute – frei in der Größe veränderbar.
+• Widgets für nächsten Termin, Check-in und Medikamente heute.
 • Kacheln und Komplikationen für Wear OS.
 • Diskreter Modus zeigt nur Zeiten und Anzahl, ohne Namen – automatisch, sobald die App-Sperre aktiv ist.
 
@@ -40,11 +49,12 @@ ZYKLUS UND PSYCHE (OPTIONAL)
 • Stimmung, Angst und Tagebuch, mit den Fragebögen PHQ-9 und GAD-7 als monatlichem Verlauf.
 
 FRAG DEINE AKTE (OPTIONAL)
-• Ein KI-Assistent beantwortet Fragen zu deinen eigenen Einträgen. Das Modell läuft komplett auf dem Handy; nur der einmalige Download des Modells (ca. 2,6 GB) braucht Internet. Fragen und Akte-Daten verlassen das Gerät nicht.
-• Antworten können Fehler enthalten und ersetzen kein ärztliches Gespräch.
+• Ein KI-Assistent beantwortet Fragen zu deinen eigenen Einträgen. Standardmäßig läuft das Modell komplett auf dem Handy (einmaliger Download ca. 2,6 GB); Fragen und Akte-Daten verlassen das Gerät nicht.
+• Alternativ, nach deiner Zustimmung: die KI eures eigenen Familienservers. Frage und passender Akte-Auszug gehen dann an euren Server, der nichts davon speichert.
+• Antworten können Fehler enthalten.
 
 UMZIEHEN UND EXPORTIEREN
-• Verschlüsselte Sicherung aller Daten und Dateien, zum Beispiel für ein neues Handy.
+• Verschlüsselte Sicherung je Profil mit allen Daten und Dateien, zum Beispiel für ein neues Handy.
 • Alle Berichte und Scans als ZIP mit Übersicht exportieren.
 
 WICHTIGER HINWEIS

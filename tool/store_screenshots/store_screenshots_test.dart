@@ -7,6 +7,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -24,12 +25,16 @@ import 'package:mai_doctor_hub/data/repositories/symptom_repository.dart';
 import 'package:mai_doctor_hub/data/repositories/vaccination_repository.dart';
 import 'package:mai_doctor_hub/data/symptom_measure.dart';
 import 'package:mai_doctor_hub/features/home/capture_sheet.dart';
+import 'package:mai_doctor_hub/features/hub/hub_page.dart';
 import 'package:mai_doctor_hub/features/records/detail_pages.dart';
 import 'package:mai_doctor_hub/features/settings/security_section.dart';
 import 'package:mai_doctor_hub/features/summary/visit_summary_page.dart';
 import 'package:mai_doctor_hub/l10n/l10n.dart';
 import 'package:mai_doctor_hub/main.dart';
+import 'package:mai_doctor_hub/services/hub/hub_service.dart';
 import 'package:mai_doctor_hub/services/notification_service.dart';
+import 'package:mai_doctor_hub/services/profiles/app_session.dart';
+import 'package:mai_doctor_hub/services/profiles/profile_service.dart';
 
 /// Schriften aus dem Flutter-SDK laden, sonst rendert der Test Platzhalter.
 Future<void> _loadFonts() async {
@@ -74,6 +79,7 @@ class _Sample {
   late String symptomId;
   late String diagnosisId;
   late String appointmentId;
+  late HubService hub;
 
   String t(String german, String english) => de ? german : english;
 
@@ -247,13 +253,41 @@ void main() {
         // Tests zeichnen Schatten sonst als schwarzen Rahmen.
         debugDisableShadows = false;
 
+        // v20: Profile – „Ich“ mit der Beispielakte, dazu ein Kind und ein
+        // Haustier (Akten im Speicher, frei erfunden).
         final db = AppDatabase(NativeDatabase.memory());
+        final session = AppSession(
+          ProfileService(
+            db,
+            openFile: (_) => AppDatabase(NativeDatabase.memory()),
+          ),
+          startRuntime: (_) async => ProfileRuntime(stop: () async {}),
+        );
+        final hub = HubService.instance = HubService(session);
         final sample = _Sample(de);
-        await tester.runAsync(() => sample.seed(db));
+        await tester.runAsync(() async {
+          // Feste Farbe, sonst wechselt sie von Bild zu Bild.
+          final self = await session.profiles.ensureSelf();
+          await session.profiles.update(self.id, color: const Value('#3D5A80'));
+          await session.open();
+          await sample.seed(db);
+          await session.profiles.create(
+            name: 'Emma',
+            birthYear: DateTime.now().year - 6,
+            color: '#E07A5F',
+          );
+          await session.profiles.create(
+            name: 'Luna',
+            kind: 'pet',
+            color: '#81B29A',
+          );
+          await hub.load();
+        });
+        sample.hub = hub;
         await tester.pumpWidget(
           RepaintBoundary(
             key: const ValueKey('shot'),
-            child: MaiDoctorHubApp(database: db),
+            child: MaiDoctorHubApp(database: db, session: session),
           ),
         );
         await _settle(tester);
@@ -275,6 +309,7 @@ void main() {
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(const Duration(milliseconds: 100));
+        HubService.instance = null;
         await db.close();
         debugDisableShadows = true;
       });
@@ -293,25 +328,26 @@ void main() {
     }
 
     shot('01_home', (tester, s) async {});
-    shot('02_symptom_verlauf', (tester, s) async {
+    shot('02_profile', (tester, s) async {
+      await tester.tap(find.byKey(const ValueKey('profile-button')));
+      await _settle(tester);
+    });
+    shot('03_symptom_verlauf', (tester, s) async {
       await push(tester, SymptomDetailPage(symptomId: s.symptomId));
     });
-    shot('05_akte', (tester, s) async {
-      await tab(tester, Icons.folder_open_outlined);
-    });
-    shot('06_kalender', (tester, s) async {
-      await tab(tester, Icons.calendar_month_outlined);
-    });
-    shot('07_diagnose', (tester, s) async {
-      await push(tester, DiagnosisDetailPage(diagnosisId: s.diagnosisId));
-    });
-    shot('04_arztbesuch', (tester, s) async {
-      await push(tester, VisitSummaryPage(appointmentId: s.appointmentId));
-    });
-    shot('03_erfassen', (tester, s) async {
+    shot('04_erfassen', (tester, s) async {
       final context = appNavigatorKey.currentContext!;
       showCaptureSheet(context);
       await _settle(tester);
+    });
+    shot('05_arztbesuch', (tester, s) async {
+      await push(tester, VisitSummaryPage(appointmentId: s.appointmentId));
+    });
+    shot('06_akte', (tester, s) async {
+      await tab(tester, Icons.folder_open_outlined);
+    });
+    shot('07_familienserver', (tester, s) async {
+      await push(tester, HubPage(hub: s.hub));
     });
     shot('08_sicherheit', (tester, s) async {
       await tab(tester, Icons.settings_outlined);
@@ -319,7 +355,13 @@ void main() {
       await tester.scrollUntilVisible(
         section,
         300,
-        scrollable: find.byType(Scrollable).last,
+        // Liste der Einstellungen (über dem Familienserver-Eintrag).
+        scrollable: find
+            .ancestor(
+              of: find.byType(HubSettingsTile),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.runAsync(
         // Sicherheit unten am Rand: darüber Kalender-Export (opt-in).

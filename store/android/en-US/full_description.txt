@@ -1,25 +1,34 @@
-Ärzte is your personal health record on your phone: doctor appointments, symptoms, medications, vaccinations and reports in one place – clear, in English and German, and without your data ever leaving your device.
+Ärzte is the health record for you and your family: doctor appointments, symptoms, medications, vaccinations and reports in one place – clear, in English and German, encrypted on your phone. If you like, sync records through your own family server, end-to-end encrypted.
 
 PRIVATE BY DESIGN
-• No account, no sign-up, no server: everything stays on your phone.
+• Local first: everything works without an account or server, and your data stays on your phone.
 • The database and attached files are encrypted; the key is protected by the Android Keystore.
 • No ads, no tracking, no analytics.
-• No Android cloud backup – you make backups yourself, as an encrypted file protected by your password.
+• No Android cloud backup and no provider cloud – you make backups yourself, as an encrypted file protected by your password.
 • Optional app lock with biometrics or device PIN. Content is then hidden from screenshots and the app switcher.
 
+FOR THE WHOLE FAMILY
+• Profiles for you, other adults, children and pets – each with its own, separately encrypted record.
+• "For whom?" on the home screen: appointments, medications and reports apply to the selected profile.
+
+FAMILY SERVER (OPTIONAL)
+• Sync via Mai Hub, a server you run yourselves. The app connects only to the address you enter, and only via HTTPS.
+• End-to-end encrypted: the server never sees health data, not even reports or photos.
+• Your own record on all your devices; keep a child's record together with the other parent.
+• Invite by QR code, recovery key for emergencies.
+
 APPOINTMENTS AT A GLANCE
-• Timeline of upcoming and past appointments, plus a calendar with day, week, month and year views.
+• Timeline and calendar with day, week, month and year views.
 • Reminders before each appointment – local on the device, no push server.
-• Optional one-way export to your device calendar. Only "Doctor appointment", the doctor and the location are shared – no diagnoses or notes.
+• Optional export to your device calendar – only "Doctor appointment", doctor and location, no diagnoses.
 
 SYMPTOMS AND HISTORY
 • Track symptoms with an intensity of 0–10 or measurements such as temperature, pulse or blood pressure.
-• Quick morning and evening check-ins, optionally with sleep, energy and a journal.
-• History charts show how symptoms change over days and weeks.
+• Morning and evening check-ins, history charts over days and weeks.
 • Photos, videos and voice notes as evidence right on the symptom.
 
 MEDICATIONS AND VACCINATIONS
-• Medications with dose and schedule, intake reminders and one-tap check-off.
+• Medications with dose and schedule and intake reminders.
 • Vaccinations with date, batch and next booster.
 
 REPORTS AND DOCUMENTS
@@ -31,7 +40,7 @@ READY FOR YOUR DOCTOR VISIT
 • Questions, symptom history, medications and vaccinations at a glance – as a PDF to show or share.
 
 WIDGETS AND WATCH
-• Home screen widgets for next appointment, check-in and today's medications – freely resizable.
+• Widgets for next appointment, check-in and today's medications.
 • Tiles and complications for Wear OS.
 • Discreet mode shows only times and counts, no names – automatically on while the app lock is active.
 
@@ -40,11 +49,12 @@ CYCLE AND MENTAL HEALTH (OPTIONAL)
 • Mood, anxiety and journal, with the PHQ-9 and GAD-7 questionnaires as a monthly history.
 
 ASK YOUR RECORDS (OPTIONAL)
-• An AI assistant answers questions about your own entries. The model runs entirely on your phone; only the one-time model download (about 2.6 GB) needs internet. Your questions and records never leave the device.
-• Answers may contain mistakes and do not replace talking to a doctor.
+• An AI assistant answers questions about your own entries. By default the model runs entirely on your phone (one-time download of about 2.6 GB); your questions and records never leave the device.
+• Alternatively, after you agree: the AI of your own family server. Your question and the matching excerpt then go to your server, which stores none of it.
+• Answers may contain mistakes.
 
 MOVE AND EXPORT
-• Encrypted backup of all data and files, for example when you get a new phone.
+• Encrypted backup per profile with all data and files, for example when you get a new phone.
 • Export all reports and scans as a ZIP with an overview.
 
 IMPORTANT

@@ -1,0 +1,1 @@
+New: profiles for you, your children and pets – each with its own encrypted record. Optional sync through your own family server (Mai Hub), end-to-end encrypted: your record on all your devices, keep a child's record together with the other parent. The assistant can use your server's AI if you choose; the on-device AI stays the default.
